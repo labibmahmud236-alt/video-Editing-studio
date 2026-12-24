@@ -10,8 +10,10 @@ You do **not** need to configure tools or explain this project manually to your 
 
 1. Open **[`AI agent setup prompt.txt`](./AI%20agent%20setup%20prompt.txt)** in this repository.
 2. Copy the **entire text** inside that file.
-3. Paste it directly into your AI agent (Antigravity, Claude Code, Cursor, Codex, etc.).
-4. The AI agent will automatically clone the repo, install dependencies, configure Chromium & Whisper, verify fonts and sound effects, load the `labib-video-studio` skill, and tell you when it is ready for your first voiceover in `Raw/`.
+3. Paste it directly into **any AI agent**:
+   - **Local PC Agents** *(Antigravity, Claude Code, Cursor, Codex CLI, Windsurf)* → Full autonomous install & 1080p30 rendering on your machine.
+   - **Cloud Virtual Computer Agents** *(Muse AI, Manus AI, Linux containers, Codespaces)* → Full autonomous setup inside the VM with Linux/CPU-safe Chromium & Whisper defaults.
+   - **Server-Sandboxed or Chat-Only AI** *(web/mobile ChatGPT, Claude, Gemini)* → Automatically detects it has no laptop control, never fakes installs, and switches to **V9 Gold Kinetic Creative Director Mode** (chapter plan, word-locked `timeline_v9.json`, B-roll queries, live web URLs, thumbnail prompt & ready-to-run scripts).
 
 ---
 
