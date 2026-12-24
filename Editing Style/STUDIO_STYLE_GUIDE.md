@@ -52,6 +52,13 @@ Visual specimen preview: [FONT_SPECIMEN_PREVIEW.png](file:///c:/Users/user/Deskt
 
 ---
 
+## Thumbnail Standard — Editorial Collage (v9.4, 2026-12-25)
+- **Default thumbnail style** (user mandate, inspired by Turag Decodes @turagdecodes — never an exact/recognizable copy, always Labib's own branding): cream paper canvas `#F3EDE0` with subtle grain, thin top category line (`LABIB MAHMUD • AI • BANGLADESH`), huge 2-line black Bangla question headline (3–6 words, `Lipighor_AlinurSangbadpatra2`, one key phrase in signal red `#E8321E`, English words in Poppins-Black), rotated red tape sub-hook label, official brand logos in white rounded squares, one fresh topic photo inside a bold red circle on the right (~40%), small rotated Bangla tag badge, sepia city-street strip along the bottom.
+- **NEVER use Labib's own photo/portrait in thumbnails** (no host cutout/circle; portrait is for in-video `host_intro`/`gold_outro` only). Old torn-paper portrait thumbnail is retired unless explicitly requested.
+- Approved example: 2026-12-25 AI-future video Variant A (headline left, subject right), user-picked. Offer 2 variants when unsure.
+
+---
+
 ## Permanently Banned Patterns (Never Ship Again!)
 - **NO** generic Tailwind/SaaS rounded dark cards (`border-radius: 16px`, thin colored top borders, `০১/০২/০৩` rounded number pills, rounded pill eyebrows, nested rounded dashboard boxes).
 - **NO** fabricated HTML news/article mockup cards when a real live website/article can be captured via Chromium CDP.

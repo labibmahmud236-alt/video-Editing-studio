@@ -117,14 +117,19 @@ Visual specimen: `Brand Kit/Fonts/FONT_SPECIMEN_PREVIEW.png` (also copied in `to
 
 ---
 
-## Signature High-CTR Viral Thumbnail Standard (`Brand Kit/labib_thumbnail_style_ref.jpg`)
-- Dramatic multi-band diagonal **torn-paper collage** (moody teal-emerald top + vibrant crimson-red diagonal slash + deep dark emerald bottom, realistic jagged white torn edges, subtle topic texture, fiery embers & electric clash).
-- Large cutout of `Brand Kit/labib_mahmud_portrait.jpg` on the left (`~42–45%` width) with bright warm golden-white rim glow.
-- Ultra-punchy **3–5 Bengali words max** on the right in Base64-embedded **`Lipighor_AlinurSangbadpatra2.woff2`** or **`Lipighor_AdorNoirritVR.woff2` (900 Black)** (blazing red `#FF2020` + pure white `#FFFFFF` top hook, electric chartreuse `#E6FF00` bottom hook) + 2–5 glowing official brand logos covering ALL major companies discussed in the video.
+## Signature High-CTR Thumbnail Standard — Editorial Collage (v9.4, 2026-12-25)
+- **DEFAULT THUMBNAIL STYLE (user mandate 2026-12-25):** editorial-collage thumbnails in the spirit of Turag Decodes (@turagdecodes) — inspired by that channel's grammar, **never an exact or recognizable copy** of any single thumbnail; always Labib's own branding and topic imagery.
+- **Canvas:** warm cream paper background (`#F3EDE0`, subtle paper grain/vignette), thin top category line (`LABIB MAHMUD • AI • BANGLADESH` style, Poppins, letterspaced, red bullet separators), sepia/grayscale city-street strip along the bottom edge (~110px, torn/irregular top edge).
+- **Headline (left, default Variant A layout):** huge 2-line Bengali question hook, **3–6 words max**, Base64-embedded `Lipighor_AlinurSangbadpatra2.woff2`, near-black `#141414` with **one key phrase in signal red `#E8321E`**; English tech words in `Poppins-Black`. Below it a slightly rotated (`-2°`) red tape label with a short English/Bangla sub-hook (white Poppins, hard offset shadow), then official brand logos of the major companies discussed in white rounded squares with black border + hard shadow.
+- **Subject (right):** one large topic photo/object inside a bold **red circle** (`#E8321E` ring, cream inner border, soft shadow) occupying the right ~40% — fresh, topic-specific, zero-repeat like all other media. Small rotated price-tag/badge accent with a short Bangla hook (e.g. `বাংলাদেশ কতটা রেডি?`) overlapping the circle edge; halftone dot accents allowed.
+- **NEVER put Labib's own photo/portrait in thumbnails** (explicit user instruction 2026-12-25 — no host cutout, no host circle; portrait remains only for in-video `host_intro`/`gold_outro`). The old torn-paper portrait thumbnail (`Brand Kit/labib_thumbnail_style_ref.jpg`) is retired as default; use only if the user explicitly asks.
+- **Approved example:** 2026-12-25 AI-future video Variant A (`AI কি বদলে দেবে ভবিষ্যৎ?` + `AI FUTURE EXPLAINED` tape + OpenAI/Google/Microsoft logos + robot in red circle + Dhaka street strip), user-picked over Variant B. Make 2 variants when unsure, let the user pick, then lock the pick.
 
 ---
 
 ## Learned Visual & Motion Techniques Log (Continuously Updated)
+- **2026-12-25 (v9.4 EDITORIAL-COLLAGE THUMBNAIL + NO HOST PHOTO — Direct User Mandate):**
+  - User picked Turag Decodes-style editorial thumbnails (cream paper, huge black/red Bangla question headline, red tape label, red-circle subject photo, top category line, sepia city strip) as the new default — inspired-by, never copied — and explicitly banned his own photo/portrait from thumbnails. Variant A layout (headline left, subject right) approved on the AI-future video. Full spec in the Thumbnail Standard section above.
 - **2026-12-23 (v9.3 WORD-TIMED VOICE-TO-FRAME LOCK — Direct User Mandate):**
   - *PROBLEM SEEN IN EXPORT*: Many scenes appeared before or after the sentence they belong to (screen changes while a different sentence is still being spoken, or the matching line is already over). Cause: beat `Sxxx` numbers were picked by guessing inside 28s transcript slices, so a beat was often locked to the wrong speech segment (the hook was ~4–8s early, and some later beats were off by 1–3s).
   - *PERMANENT RULE*: Every beat's caption MUST match the spoken words at the exact time that beat appears. Never rely on slice-level timestamps for the final timeline.
