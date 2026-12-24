@@ -1,0 +1,160 @@
+---
+name: labib-video-studio
+description: Use before planning, researching, designing, or editing any video in this studio workspace, whenever the user provides a voiceover, script, raw clip, or asks to create or revise a YouTube video.
+---
+
+# Labib Video Studio — Permanent Production Standard (v9.2 — 100% Untouched Raw Voice Fidelity + Zero-Drift Sync + Centered Cinema B-Roll + 100% Unique Graphics)
+
+## Overview & Default House Style Lock
+This skill defines the **mandatory, permanently locked default house style** for EVERY future Bengali & English YouTube video in `c:\Users\user\Desktop\videos`.
+
+**CANONICAL #1 APPROVED MASTER BENCHMARK (USER SIGNED OFF):**
+- **Master Video:** `Approved Videos/V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`
+- **Reusable Engine Blueprint:** `Editing Style/V9_Gold_Kinetic_Blueprint/` (`v9_sprites.mjs`, `v9_render.py`, `v9_audio.py`, `capture_live_webs_v2.mjs`)
+- **Foundational Graphic Style Ref:** `References/GOLD_STYLE_REF_F92180E3.mp4`
+
+**PERMANENT DIRECTIVE FROM LABIB MAHMUD:** Every future video MUST automatically replicate the exact visual style, rhythm, hybrid media balance, custom motion-graphics craft, typography, transitions, and sound design of **`V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`** — unless the user explicitly asks for a different style.
+
+---
+
+## Mandatory Pre-Production Ritual (Run Before EVERY New Video)
+
+NEVER start coding, animating, or rendering before completing ALL 6 steps:
+
+1. **Read This Skill, Style Guide & V9 Blueprint:**
+   - Read `.agents/skills/labib-video-studio/SKILL.md`, `Editing Style/STUDIO_STYLE_GUIDE.md`, and clone/adapt the engine architecture from `Editing Style/V9_Gold_Kinetic_Blueprint/`.
+2. **100% Untouched Raw Voiceover Policy & Listening Map (v9.2 CRITICAL MANDATE — NEVER PROCESS OR EDIT THE USER'S VOICE!):**
+   - **STRICTLY FORBIDDEN ON VOICEOVER:** NEVER apply `afftdn` (noise reduction), `highpass`/EQ, `acompressor`, `dynaudnorm`, or `loudnorm` / dynamic filters to the user's raw voiceover (`Raw/*.wav`)! Any denoising/compression/loudnorm pass causes metallic FFT hissing ("শিস শিস") and quality loss on clean studio audio.
+   - **ZERO UNSOLICITED AUDIO EDITS:** NEVER cut, trim, mute, or alter a single sample of the user's audio file UNLESS the user **explicitly** instructs a specific cut (e.g. *"৩৫–৪০ সেকেন্ড কেটে দাও"*). If the user did not ask to edit the audio, use the exact original audio 100% untouched from start to finish (if you ever hear a possible unintentional duplicate or glitch, report it / ask first — NEVER silently modify or filter the voice!).
+   - To map exact sentence timings without touching the voice, run `silencedetect` on the **original untouched raw WAV** to split ~45s listening chunks (`c00.mp3..cNN.mp3`, purely for listening/timing only — NEVER used in final render!) and lock every visual beat to exact speech segments.
+3. **Reference Alignment Check (`Approved Videos/` + `References/`):**
+   - Anchor ALL future edits to `Approved Videos/V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4` and `References/GOLD_STYLE_REF_F92180E3.mp4`.
+   - Also check `References/` for any newly added user reference videos; inspect contact sheets via `read_file` and log any new techniques below.
+4. **Proactively Source 100% Fresh SHARP Full-HD Media & Live Websites (Zero-Repeat):**
+   - NEVER ask the user to find stock footage, photos, logos, or screenshots manually.
+   - Download fresh, topic-specific, watermark-free **Full HD (`1920×1080` preferred, never below crisp high-bitrate `1280×720`)** stock videos, high-res real photos (`>= 1400px` wide), official SVG/PNG brand logos, and **real live ad-free website captures** via `capture_live_webs_v2.mjs` (`1440×2000` tall PNGs for smooth 30fps scrolling).
+   - **Visually audit EVERY downloaded video, photo, and webpage capture via `read_file`** and reject any blurry, pixelated, watermarked, ad-cluttered, or off-topic asset before rendering.
+5. **Verify Real Premium Bengali Fonts Load 100% (Base64 Embedded — NEVER `file:///` Fallback!):**
+   - Exclusively use our verified Lipighor / Bangla Free Font studio pack in `Brand Kit/Fonts/`.
+   - Always embed fonts via `data:font/woff2;base64,...` / `data:font/ttf;base64,...` in Chromium sprite scripts, use `mixText()` so English words auto-switch to `Poppins-Black`, enforce `letter-spacing: 0 !important;`, and assert `loaded === total` via `document.fonts.ready`.
+6. **Pre-Render Visual Audit Before Full Render:**
+   - Render 12–16 preview frames spanning ALL V9 scene archetypes (`gold_kinetic`, `broll_vid`, `broll_photo`, `live_web`, `gold_ring`, `gold_wipe`, `host_intro`, `gold_logos`, `gold_spotlight`, `gold_outro`) and visually inspect EVERY frame with `read_file` BEFORE launching the full multi-chunk render.
+
+---
+
+## The Approved V9 Gold Kinetic Hybrid Architecture (Exact Default Formula)
+
+Every video MUST follow this proven V9 hybrid rhythm & visual balance inside ONE cohesive Matte-Obsidian cinema universe:
+
+| Archetype | Target Share | Visual Design & Purpose |
+|---|---|---|
+| **`gold_kinetic`** (Custom Motion Graphics) | **~34–38%** | Matte Obsidian `#0D0E11` + warm golden ambient radial glow + 36 drifting warm micro-dust specks + free-floating left-stage **Small-Over-Huge** Bengali typography (`CharuChandan` `44px` `#D8D4CC` lead-in over `Lipighor_AdorNoirritVR` `800` Bold white + `#F4C430` Gold OR `-2.6°` tilted `#DC2626` red tape) + **ONE bespoke minimalist right-stage animated visual metaphor** matching the exact sentence. |
+| **`broll_vid`** (Full-HD Real Stock Video) | **~25–35%** | Full-bleed crisp 1080p watermark-free stock video (100% zero-repeat across ALL past & current videos, **brisk `<= 6.5s` max per single stock clip** + subtle studio cinema grade & `1.04x` flow) overlaid with a **smooth full-frame dark obsidian black veil (`~54%` center to `~70%` vignette — `References/Facebook.mp4` style)** and **bold CENTERED Lipighor + Poppins kinetic typography** (centered dark gold-bordered `CharuChandan` eyebrow pill + huge centered `Lipighor_AdorNoirritVR` 800 Bold headline with solid `#F4C430` gold slab or `-1.6°` `#DC2626` crimson slab — NEVER small bottom-left corner text!). |
+| **`broll_photo`** (Real Documentary Photos) | **~13–16%** | High-res real documentary/editorial photographs (`>= 1400px` wide, 100% zero-repeat across ALL past & current videos) animated with silky floating-point `cv2.warpAffine` Ken Burns (`smooth_cover`, zero jitter), overlaid with the **same smooth full-frame dark obsidian veil + bold CENTERED Lipighor + Poppins kinetic typography (`Facebook.mp4` style)**! |
+| **`live_web`** (Real Live Scrolling Websites) | **~7–10%** | Real live articles, newspapers, official company blogs, policies, and papers captured via headless Chromium CDP (ad/cookie banners stripped, `1440×2000`) and smoothly scrolled at 30fps via `smooth_web_scroll()` inside sleek dark cinema chrome with real domain badge — **NEVER fake HTML news cards!** |
+| **Structural Showpieces** (`gold_ring`, `host_intro`, `gold_logos`, `gold_spotlight`, `gold_outro`) | **~8–10%** | Chapter reveals (`gold_ring`: expanding `#9A7D28` thin golden ring + bold gold index + white-squircle icon + huge white title preceded by fast `#F4C430` diagonal `gold_wipe`), original Labib Mahmud `host_intro`, white-squircle `gold_logos` cascade grid, 3-podium `gold_spotlight`, and branded `gold_outro`. |
+
+### Exact Visual Tokens & Persistent Chrome (V9 Approved Spec)
+- **Palette:** Matte Obsidian `#0D0E11` (ZERO generic CSS grid floors!), Gold `#F4C430`, Dim Gold Ring `#9A7D28`, Tilted Red Tape `#DC2626` (`rotate(-2.6deg)`, sharp `3px` corners, pure bold white text — NEVER rounded pills), Pure White `#FFFFFF`, Warm Off-White Lead-In `#D8D4CC`, Green Accent `#22C55E`.
+- **Top Chrome (Throughout All Chapters):**
+  - **Top-Left:** Compact `#F4C430` gold chapter badge (`#01/05` or `ভূমিকা`) + `54×54` pure-white rounded squircle icon tile (`2.5px` `#F4C430` border) + crisp chapter title (`32px` `AdorNoirrit` Bold).
+  - **Top-Right:** Sleek horizontal segmented golden dash progress tracker advancing smoothly across the video's beats/chapters.
+- **Pacing & Zero-Drift Sentence-Locked Audio Sync (v9.1 MANDATE):**
+  - **NEVER estimate beat timestamps across 2–3 minute audio chunks!** Always split the cleaned voiceover at real `silencedetect` boundaries into **precision ~45-second listening chunks (`c00.mp3..cNN.mp3`)** paired with an exact `segment_map.txt` (`S001..SNNN` start/end timestamps) and map EVERY beat directly to the exact speech segment (`S_start`).
+  - **Pre-Cut Lead (`-0.12s`) & Snappy Entrance (`0.26s`):** Start every visual cut **`0.10–0.15s` BEFORE** the first spoken syllable (inside the natural breath silence) and bring kinetic text/visuals to full clarity within `0.26–0.32s` so visuals NEVER arrive after the matching spoken sentence!
+  - **MANDATORY WORD-TIMED ALIGNMENT VERIFICATION (v9.3 — NEVER SKIP):** A silence-based `Sxxx` guess is NOT proof of sync. Before rendering you MUST verify every beat's caption against the words actually spoken at that time (procedure in the v9.3 log entry below). A beat whose caption does not match its spoken segment MUST be moved to the segment where its first matching word is spoken, and chapter rings always start `2.0s` before the fixed start of the next beat.
+  - Crisp, fresh visual beats matching every narrative thought/sentence (`~3–7s` typical full beats, rapid `1.5–4.5s` hooks & kinetic punches, alternating cleanly between `broll_vid`, `gold_kinetic`, `broll_photo`, and `live_web` so viewers NEVER hit monotony).
+  - **Major Section Transitions:** Fast **Diagonal Solid Gold `#F4C430` Parallelogram Whip-Wipe** (`gold_wipe`, `skewX(-15deg)`, `~0.35s`) into expanding `gold_ring` chapter cards; crisp hard cuts / snappy kinetic entrances between individual beats.
+- **Brand Logo Staging:** Mount EVERY official brand SVG/PNG inside a crisp pure-white rounded squircle (`border-radius: 22%`) with thin `#F4C430` golden rim and subtle warm back-glow.
+
+---
+
+## Permanently Banned "AI-Look" Patterns (NEVER Use Again!)
+1. **BANNED — Generic Tailwind / SaaS Rounded Dark Cards:** NEVER build 3-column bento cards with thin colored top borders and rounded `০১/০২/০৩` number pills, rounded pill eyebrows, rounded left-bar bottom chips, or nested dark dashboard boxes.
+2. **BANNED — Fake News / Article Mockup Cards:** Whenever a real article, newspaper, blog, or webpage exists online, ALWAYS capture the real live page via Chromium CDP (`live_web`) instead of fabricating a fake HTML news card.
+3. **BANNED — Ugly Skinny 3-Column Vertical Stock Strips (`636×1080`):** NEVER cram 3 vertically cropped portrait videos side-by-side slicing subjects or colliding with pills.
+4. **BANNED — V8 Cream / Dark-Green / Lime Boxy Slides & Persistent Bottom Subtitle Bars:** NEVER revert to the cream `#F2EEE3` / dark-green / lime presentation-slide look or add a persistent black bottom subtitle bar unless explicitly requested.
+5. **BANNED — Generic Google / Windows System Bengali Fonts:** NEVER use `Hind Siliguri`, `Noto Sans Bengali`, or Windows fallback `Nirmala UI`.
+6. **BANNED — ANY Cross-Video Graphic Reuse, Internal Visual Repetition, Blurry Stock, Recycled Media, Heavy Drop Shadows, or Crude Coded Drawings:**
+   - **STRICT 100% UNIQUE PER-VIDEO GRAPHICS LAW (PERMANENT USER MANDATE):** NEVER copy, clone, or reuse ANY custom graphic, right-stage SVG visual metaphor (e.g. cracked padlock, shield silhouette, clock box, comparison box), or visual composition from ANY previous video! Every single video MUST have **brand-new, freshly authored, topic-unique graphics** AND zero internal repetition (`assert len(used_viz) == len(set(used_viz))`).
+   - Enforce razor-sharp HD (`1080p+`), 100% zero-repeat fresh media across ALL past and current videos (`assert len(used) == len(set(used))` + perceptual dHash DB check against all prior folders), zero heavy muddy CSS halos, and zero programmer-drawn SVG people/vehicles/drones.
+7. **BANNED — Small Bottom-Corner Text on Raw Un-Darkened Stock Footage:** Always apply the full-frame dark atmospheric black overlay (`~54–70%`) with **centered bold Lipighor + Poppins typography** (`References/Facebook.mp4` style) on every stock video and stock photo scene!
+8. **BANNED — ANY Voiceover Audio Processing, Denoising, Compression, Loudnorm, or Unsolicited Cuts (v9.2 PERMANENT LAW):** NEVER run `afftdn`, `highpass`, `acompressor`, `loudnorm`, or any filter on the user's raw voiceover, and NEVER cut/modify the user's audio unless explicitly instructed by the user!
+
+---
+
+## Permanent Premium Bengali Font Pack (`Brand Kit/Fonts/`)
+Visual specimen: `Brand Kit/Fonts/FONT_SPECIMEN_PREVIEW.png` (also copied in `tools/remotion/public/fonts/`).
+
+| Role | Exact Font File | Usage |
+|---|---|---|
+| **Primary Hero Display & Body (Variable 300–900)** | **`Lipighor_AdorNoirritVR.woff2`** | Main bold Bengali headlines, chapter titles, lower-thirds (`weight: 800`, razor-sharp conjuncts) |
+| **Artistic Small Lead-In Line** | **`CharuChandan-Regular.ttf`** | Expressive small calligraphic lead-in (`44px`, `#D8D4CC`) above huge hero punch words |
+| **Ultra-Bold Impact / Thumbnails** | **`Lipighor_AlinurSangbadpatra2.woff2`** | Heavy editorial/viral thumbnail display headlines |
+| **Secondary Verified Lipighor Options** | `Lipighor_AlinurTumatul.woff2`, `Lipighor_AlinurKurigram.woff2`, `Lipighor_PurnoPran.woff2`, `CharuChandan-Bold.ttf`, `Boshonto-Bold.ttf` | Approved Unicode Lipighor/Bangla Free Font alternatives |
+| **English Tech / Brand Words & Numbers** | **`Poppins-Black.ttf`**, **`Poppins-ExtraBold.ttf`**, **`Poppins-Bold.ttf`** | Auto-wrapped on ASCII English words via `mixText()` for seamless mixed Bengali-English typography |
+
+---
+
+## Original Bespoke Labib Mahmud Host Intro (`host_intro`)
+- Portrait asset: `Brand Kit/labib_mahmud_portrait.jpg` cleanly circular-masked inside a crisp glowing `#F4C430` golden ring on `#0D0E11` matte obsidian (NEVER copy-paste `Video_Project_7.mp4` verbatim).
+- Pairs warm golden radial glow + small-over-huge `CharuChandan` + `Lipighor_AdorNoirritVR` typography (`আসসালামু আলাইকুম` / `আমি লাবিব মাহমুদ`) + clean minimal kinetic bio lines + animated `FOLLOW` cue synced to his spoken CTA.
+
+---
+
+## Real Pro Sound Effects (`sound effect\`) & Untouched-Voice Audio Mix (v9.2)
+- **CRITICAL RAW VOICE PASSTHROUGH RULE:** Keep the user's exact provided raw audio (`Raw/*.wav`) **100% UNTOUCHED** — ZERO `afftdn`, ZERO `highpass`/EQ, ZERO `acompressor`, ZERO `loudnorm` on the voiceover, and ZERO cuts unless explicitly instructed by the user! Only resample cleanly (`aresample=resampler=soxr`, 48 kHz stereo PCM, unity `0 dB` gain) when mixing with background music & SFX so the user's original voice clarity is preserved 100% losslessly with zero hissing ("শিস শিস").
+- **MANDATORY SFX SOURCE:** Exclusively load real studio WAVs from **`c:\Users\user\Desktop\videos\sound effect\`** mapped strictly 1-to-1 to visual events (ZERO random filler SFX!):
+  - `gold_wipe` → `01_whoosh_swipe/02_whoosh_fast.wav` (`-16.5 dB`, `t0 - 0.10s`)
+  - `gold_ring` → `05_impact_hit/48_bass_hit.wav` (`-17.0 dB`, `t0 + 0.06s`)
+  - `host_intro` → `11_story_outro/99_outro_chime.wav` (`-17.5 dB`) + `A_friendly_social-me_#3-1794677049130.wav` (`-18.0 dB` on CTA)
+  - `gold_logos` / `gold_spotlight` → `04_text_title/37_text_pop.wav` (`-19 to -20 dB`, staggered per reveal)
+  - `live_web` → `06_object_motion/64_paper_slide.wav` (`-19.0 dB`)
+  - `gold_kinetic` (`hl="red"`) → `05_impact_hit/47_thud_soft.wav` (`-19.0 dB`); (`hl="gold"`) → `03_ui_click_pop/23_click_soft.wav` (`-21.5 dB`)
+  - `gold_outro` → `11_story_outro/99_outro_chime.wav` (`-17.0 dB`)
+- **Gentle Balance Underneath Untouched Voice:** Layer subtle dark-investigative ambient underscore and visual-synced studio SFX gently **below the untouched raw voice** (sidechain-duck ONLY the background music track using the raw voice as sidechain trigger — NEVER run any compressor/filter on the voice track itself! Mix with `amix=inputs=3:duration=first:normalize=0` and verify zero clipping `TP <= -1.0 dBTP` by adjusting ONLY music/SFX volume if needed — NEVER applying `loudnorm` to the voice!).
+- **Video & Transparent Audio Export Standard:** `1920×1080`, `30 fps`, `H.264 (High@L4.0, yuv420p, bt709)`, `CRF 16`, high-bitrate transparent **`AAC 48 kHz Stereo (320k)`** (zero compression artifacts!), `+faststart`, exact audio/video duration parity.
+
+---
+
+## Signature High-CTR Viral Thumbnail Standard (`Brand Kit/labib_thumbnail_style_ref.jpg`)
+- Dramatic multi-band diagonal **torn-paper collage** (moody teal-emerald top + vibrant crimson-red diagonal slash + deep dark emerald bottom, realistic jagged white torn edges, subtle topic texture, fiery embers & electric clash).
+- Large cutout of `Brand Kit/labib_mahmud_portrait.jpg` on the left (`~42–45%` width) with bright warm golden-white rim glow.
+- Ultra-punchy **3–5 Bengali words max** on the right in Base64-embedded **`Lipighor_AlinurSangbadpatra2.woff2`** or **`Lipighor_AdorNoirritVR.woff2` (900 Black)** (blazing red `#FF2020` + pure white `#FFFFFF` top hook, electric chartreuse `#E6FF00` bottom hook) + 2–5 glowing official brand logos covering ALL major companies discussed in the video.
+
+---
+
+## Learned Visual & Motion Techniques Log (Continuously Updated)
+- **2026-12-23 (v9.3 WORD-TIMED VOICE-TO-FRAME LOCK — Direct User Mandate):**
+  - *PROBLEM SEEN IN EXPORT*: Many scenes appeared before or after the sentence they belong to (screen changes while a different sentence is still being spoken, or the matching line is already over). Cause: beat `Sxxx` numbers were picked by guessing inside 28s transcript slices, so a beat was often locked to the wrong speech segment (the hook was ~4–8s early, and some later beats were off by 1–3s).
+  - *PERMANENT RULE*: Every beat's caption MUST match the spoken words at the exact time that beat appears. Never rely on slice-level timestamps for the final timeline.
+  - *REQUIRED PROCEDURE (run for every video before audio/render):*
+    1. Run faster-whisper (`base`, `language="bn"`, `word_timestamps=True`, Latin-script `initial_prompt`, `condition_on_previous_text=False`) on each ~45s `cNN.mp3` chunk (3 parallel workers) → save word lists with global times (`word.start + chunk_offset`).
+    2. Assign words to the `silencedetect` segments (`segment_map.json`) and print every beat's caption next to the spoken text of the segments within ±9s.
+    3. Check every beat: does the first spoken line of the caption (or its key words) occur in the segment at the beat's start? If yes keep `S_start - 0.12`. If the caption's line is spoken later/earlier, move the beat to the exact word/segment where it is spoken (a beat spanning two segments starts at the first one). If one long segment holds two beats, give the second beat the word-level start of its phrase.
+    4. Chapter rings (`gold_ring`) always start `2.0s` before the corrected start of the next beat and end exactly where it starts.
+    5. Store the fixes in an overrides file (`{beat_id: new_start}`), apply it in the timeline builder, then confirm with the audit (no duplicate assets, broll_vid ≤ 6.55s, no beat < 1.4s) and read the sync report once more.
+    6. Spot-check 3–4 pairs (caption vs spoken line) on the final MP4 before delivery.
+  - *WARNING*: faster-whisper `base` with a Bengali-script prompt returns garbage; use the Latin phonetic prompt. Some segments still decode badly (other scripts) — for those rely on the earlier transcript text + neighbouring confident beats, never leave a beat on a segment whose words contradict its caption.
+- **2026-12-13 (v9.2 100% UNTOUCHED RAW VOICE FIDELITY LAW — Direct User Mandate):**
+  - *CRITICAL AUDIO LESSON*: Running `afftdn` (FFT denoiser), `highpass`, `acompressor`, and `loudnorm` on the user's already-clean raw WAV voiceover caused audible hissing ("শিস শিস") and degraded voice clarity.
+  - *PERMANENT RULE*: **NEVER process, filter, denoise, compress, EQ, or loudnorm the user's raw voiceover!** Use the user's exact provided audio 100% untouched (clean `soxr` resample to 48 kHz stereo PCM only when mixing, `0 dB` unity voice, adjust ONLY soft ducked music & SFX levels underneath, export at transparent `AAC 320k`), and **NEVER cut or edit any part of the user's audio unless the user explicitly instructs a specific cut!**
+- **2026-12-13 (v9.1 ZERO-DRIFT SENTENCE-LOCKED SYNC & 0.12s PRE-CUT RULE — Direct User Mandate):**
+  - *FIXING LATE VISUALS*: User reported that some screens/text appeared AFTER the matching spoken sentence finished when timestamps were estimated across long 150s chunks.
+  - *PERMANENT RULE*: Split every voiceover into ~45s silence-aligned listening chunks (`segment_map.txt`), map every single beat 1-to-1 to exact `Sxxx` speech-segment start timestamps, apply a **`-0.12s` editorial pre-cut** inside the breath silence BEFORE the first spoken syllable, tighten kinetic entrances to **`0.26–0.32s`**, and spot-check exact A/V sync pairs (frame + spoken line) directly on the final exported MP4 before delivery!
+- **2026-12-13 (v9.0 `References/Facebook.mp4` CENTERED DARK-OVERLAY B-ROLL + 100% UNIQUE PER-VIDEO GRAPHICS LAW — Direct User Mandate):**
+  - *CENTERED DARK-VEIL STOCK FOOTAGE & PHOTO STANDARD*: On ALL `broll_vid` and `broll_photo` scenes, replace bottom-left corner captions with a **smooth full-frame dark obsidian overlay (`~54%` center to `~70%` vignette)** + **bold CENTERED Lipighor + Poppins kinetic typography** (centered gold-bordered `CharuChandan` eyebrow pill over huge centered `Lipighor_AdorNoirritVR` 800 Bold headline with `#F4C430` solid gold slab / `#DC2626` crimson slab, matching `References/Facebook.mp4` while preserving our Lipighor studio fonts!).
+  - *100% ZERO-GRAPHIC-REUSE ACROSS VIDEOS*: User spotted a reused cracked-padlock graphic between V9 and V10 and mandated that **NO custom graphic, animation, SVG diagram, or stock clip may EVER be reused from an earlier video (or repeated inside the same video)**. Enforced programmatically (`assert len(used_viz) == len(set(used_viz))` + cross-video audit against previous projects before rendering).
+- **2026-12-12 (v8.1 META RIGHTS MANAGER ANTI-FALSE-CLAIM PROTECTION FOR FREE STOCK B-ROLL):**
+  - *LESSON FROM FACEBOOK UPLOAD*: A single `10.35s` uninterrupted Mixkit stock video clip (`b101`) triggered a false-positive Facebook Rights Manager ownership link from a TV broadcast show that used the same free Mixkit clip (`11:04–11:14`), while ALL 35 shorter clips had zero claims.
+  - *PERMANENT RULE*: Keep every individual `broll_vid` stock clip brisk (**`<= 6.5s` max per continuous stock clip** — split longer stretches into two distinct clips or swap to `broll_photo`/`gold_kinetic`/`live_web`) and apply consistent subtle studio dark-cinema color grading + `1.04x` B-roll flow in `v9_render.py` so shared royalty-free stock clips never trigger automated TV-show false claims!
+- **2026-12-12 (v8.0 V9 APPROVED MASTER PERMANENT HOUSE STYLE LOCK + TTS GLITCH AUDIT):**
+  - *USER SIGNED OFF ON V9 GOLD KINETIC*: User enthusiastically approved `ai-claude-curzon-hall-gold-kinetic_12m33s_1080p30_final.mp4` and explicitly mandated that **ALL future videos** follow its exact hybrid style (custom Matte-Obsidian Gold Kinetic motion graphics + full-bleed Full-HD zero-repeat stock videos + real documentary photos + real ad-free live scrolling websites + diagonal gold whip-wipes + golden chapter rings + Lipighor typography + visual-synced `sound effect/` audio mix).
+  - *ARCHIVED PERMANENTLY*: Saved master video to `Approved Videos/V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4` and reusable engine scripts (`v9_sprites.mjs`, `v9_render.py`, `v9_audio.py`, `capture_live_webs_v2.mjs`) to `Editing Style/V9_Gold_Kinetic_Blueprint/`.
+  - *NEW VOICEOVER HYGIENE RULE*: Always audit the raw TTS voiceover start (`00:00–00:05`) and chapter pauses for accidental spoken stage-direction tags (such as `"উত্তেজিত"`, `"সিরিয়াস"`, `"excited"`) and surgically cut them cleanly BEFORE finalizing the render!
+- **2026-12-11 (v7.1 REAL LIVE WEBSITE SCREENSHOTS & SCROLLING SCREEN RECORDINGS):**
+  - Never build fake HTML "news card" boxes when a real article/website exists online; capture clean live Chromium tall PNGs via `capture_live_webs_v2.mjs` and animate silky 30fps scrolls via `smooth_web_scroll()`.
+- **2026-12-11 (v7.0 GOLD STANDARD LOCK & BASE64 LIPIGHOR FONTS):**
+  - Permanently retired `Hind Siliguri` / `Noto Sans Bengali`, fixed Chromium `about:blank` `file:///` font-fallback bug via Base64 `data:` URI embedding of `Lipighor_AdorNoirritVR.woff2`, `CharuChandan-Regular.ttf`, `Lipighor_AlinurSangbadpatra2.woff2`, and `Poppins-Black.ttf`; banned generic Tailwind dark cards and skinny 3-column vertical strips.
+- **2026-12-11 (v4–v6 FOUNDATIONS):**
+  - Permanently banned V8 cream/subtitle-bar slides; enforced 100% zero-repeat media assertion (`assert len(used) == len(set(used))`), floating-point `cv2.warpAffine` jitter-free Ken Burns, and real studio WAVs exclusively from `sound effect/`.

@@ -1,0 +1,33 @@
+# Dependencies & build caches
+node_modules/
+.remotion/
+__pycache__/
+*.pyc
+*.pyo
+.freebuff/
+
+# Secrets & local environment
+.env
+.env.*
+*.key
+*.pem
+
+# Large local ML models & binaries (install/download locally per README)
+tools/fw_models/
+tools/whisper.cpp/
+
+# Personal raw voiceovers & large rendered exports (keep folder READMEs)
+Raw/*
+!Raw/README.md
+Exports/*
+!Exports/README.md
+
+# Reference videos exceeding GitHub 100 MB per-file limit
+References/5acd3f7b-5ba9-4add-aa8a-059801ab6fbc.mp4
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

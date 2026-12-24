@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "historyId": "9e7acffa-cd03-427f-9dd8-d930f98663a5",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\9e7acffa-cd03-427f-9dd8-d930f98663a5\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "CLAUDE.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\9e7acffa-cd03-427f-9dd8-d930f98663a5\\blobs\\97\\97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\9e7acffa-cd03-427f-9dd8-d930f98663a5\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "a35377c9ff2d5da65016adf630765a6818d5faa08e8cb7f2820460e0ac7057b8",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\9e7acffa-cd03-427f-9dd8-d930f98663a5\\blobs\\a3\\a35377c9ff2d5da65016adf630765a6818d5faa08e8cb7f2820460e0ac7057b8"
+    },
+    "meta.json": {
+      "hash": "6f020de0809bc9d82bf054ac2114583c409c0db37628bd700f8d83b12adf79ad",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\9e7acffa-cd03-427f-9dd8-d930f98663a5\\blobs\\6f\\6f020de0809bc9d82bf054ac2114583c409c0db37628bd700f8d83b12adf79ad"
+    },
+    "package.json": {
+      "hash": "d832e50a1150f42b0cc2db7a0781e959d98f55c1c3aab463f518df38baf5d8c3",
+      "content": "C:\\Users\\user\\.cache\\hyperframes\\history\\9e7acffa-cd03-427f-9dd8-d930f98663a5\\blobs\\d8\\d832e50a1150f42b0cc2db7a0781e959d98f55c1c3aab463f518df38baf5d8c3"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "32e5ed5a-ef6a-4c82-919d-ba26f94d15e0",
+      "completedAt": 1796831488082,
+      "output": "C:\\Users\\user\\.gemini\\antigravity\\brain\\1eef391f-12b8-4616-a8ec-f72fc57df3d0\\scratch\\hyperframes_sample.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

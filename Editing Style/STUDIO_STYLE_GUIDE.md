@@ -1,0 +1,70 @@
+# Labib Video Studio — Living Editing Style Guide (v9.2 — Untouched Raw Voice Fidelity + Zero-Drift Sync + Centered Dark-Veil B-Roll + 100% Unique Graphics)
+
+This guide defines the **permanently locked default editing style for EVERY future video** in this studio, working alongside:
+- **Permanent Agent Skill:** [SKILL.md](file:///c:/Users/user/Desktop/videos/.agents/skills/labib-video-studio/SKILL.md)
+- **#1 Approved Master Benchmark Video (User Signed Off):** [V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4](file:///c:/Users/user/Desktop/videos/Approved%20Videos/V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4)
+- **Reusable Engine Blueprint Scripts:** [V9_Gold_Kinetic_Blueprint/README.md](file:///c:/Users/user/Desktop/videos/Editing%20Style/V9_Gold_Kinetic_Blueprint/README.md)
+- **Foundational Graphic Style Reference:** [GOLD_STYLE_REF_F92180E3.mp4](file:///c:/Users/user/Desktop/videos/References/GOLD_STYLE_REF_F92180E3.mp4)
+
+---
+
+## Default Master Formula: The V9 Gold Kinetic Hybrid Style
+
+Every future video MUST replicate the exact look, pacing, visual mix, motion language, and audio finish of **`V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`** (with 100% fresh topic-specific assets per video):
+
+### 1. Visual Mix Ratio (Proven High-Retention Balance — Zero Monotony)
+- **`~34–38%` Custom Gold Kinetic Motion Graphics (`gold_kinetic`):**
+  - Deep Matte Obsidian canvas (`#0D0E11`, ZERO generic CSS grid floors!) + warm golden ambient radial glow (`rgba(244, 196, 48, 0.09)`) + 36 softly drifting warm micro-dust particles.
+  - **Left-Stage Free-Floating Small-Over-Huge Typography (NO Card Box Around Text!):**
+    - Small expressive lead-in (`44px`, `#D8D4CC`) in **`CharuChandan-Regular.ttf`**.
+    - Huge bold punchline (`78–82px` auto-fit) in **`Lipighor_AdorNoirritVR.woff2` (`800` Bold)** + **`Poppins-Black.ttf`** automatically wrapped on English tech/brand words (`mixText()`), pairing pure white `#FFFFFF` with **Warm Gold `#F4C430`** OR a **`-2.6°` tilted solid crimson-red highlight tape (`#DC2626`, sharp `3px` corners, pure white bold text)**.
+  - **Right-Stage Focused Bespoke Visual Metaphor:** ONE clean, custom animated SVG/HTML metaphor directly illustrating that exact sentence (alert pulse, golden eye, cracked lock, numbered steps, clean prompt bar, clock/date frame, shield, device trio, etc. — NEVER generic rounded SaaS boxes!).
+- **`~25–35%` Full-Bleed Sharp Full-HD Stock Footage (`broll_vid`) — `References/Facebook.mp4` Centered Dark-Overlay Style:**
+  - Razor-sharp `1920×1080` watermark-free real stock videos (100% zero-repeat across ALL past & current videos, kept brisk at **`<= 6.5s` max per single stock clip** with subtle studio cinema grade + `1.04x` B-roll flow).
+  - Apply a **smooth full-frame dark obsidian overlay (`~54%` center to `~70%` edge vignette)** and place **bold CENTERED Lipighor + Poppins kinetic typography right in the middle of the screen** (centered dark gold-bordered `CharuChandan` eyebrow pill above huge centered `Lipighor_AdorNoirritVR` 800 Bold hero text with solid `#F4C430` gold highlight slab or `-1.6°` `#DC2626` crimson slab — NEVER small corner captions!).
+- **`~13–16%` High-Res Real Documentary Photographs (`broll_photo`) — Same Centered Dark-Overlay Style:**
+  - Real high-resolution photos (`>= 1400px` wide, 100% zero-repeat across ALL past & current videos), animated with silky floating-point `cv2.warpAffine(..., flags=cv2.INTER_LINEAR)` Ken Burns motion (`smooth_cover`, zero jitter) + the **exact same full-frame dark obsidian overlay + centered bold Lipighor + Poppins typography**!
+- **`~7–10%` Real Ad-Free Live Scrolling Websites (`live_web`):**
+  - Whenever ANY real newspaper, article, company blog, policy page, or paper is cited, NEVER fake an HTML news card — ALWAYS open the real live URL in headless Chromium CDP (`capture_live_webs_v2.mjs`), strip cookie banners/ads cleanly, capture a tall `1440×2000` PNG, and render a silky 30fps scroll (`smooth_web_scroll()`) inside sleek cinema chrome with real domain badge.
+- **`~8–10%` Signature Structural Showpieces:**
+  - **Chapter Reveals (`gold_ring` + `gold_wipe`):** Fast **Diagonal Solid Gold `#F4C430` Parallelogram Whip-Wipe** transitioning into an **expanding thin `#9A7D28` golden concentric ring** + bold gold chapter index (`১ নম্বর`, `২ নম্বর`...) + huge white chapter headline + glowing pure-white rounded squircle (`2.5px` gold rim) icon tile.
+  - **Original Labib Mahmud Host Intro (`host_intro`):** Circular portrait (`Brand Kit/labib_mahmud_portrait.jpg`) inside a glowing `#F4C430` ring on `#0D0E11` obsidian + clean minimal kinetic bio + synced `FOLLOW` cue.
+  - **Brand Logo Cascade (`gold_logos`), 3-Podium Spotlight (`gold_spotlight`), & Branded Outro (`gold_outro`).**
+
+### 2. Persistent Top Chrome (Signature Continuity)
+- **Top-Left:** Compact `#F4C430` gold pill tag + `54×54` pure-white squircle icon tile (`2.5px` gold border) + crisp chapter title (`top_ch*`).
+- **Top-Right:** Sleek horizontal segmented golden dash progress tracker showing live chapter progression.
+
+### 3. Pacing, Zero-Repeat Media & Voiceover Hygiene
+- **Continuous Visual Rhythm:** Fresh visual beats every `~3–7s` (faster `1.5–4.5s` hooks & kinetic punches), rotating naturally across `broll_vid`, `gold_kinetic`, `broll_photo`, and `live_web` from second `00:00` to the final frame.
+- **100% Zero-Repeat Media & Zero-Graphic-Reuse Across Videos Law:** NEVER reuse ANY stock video, stock photo, webpage capture, OR custom right-stage graphic/SVG composition from any previous video — and NEVER repeat any custom visual inside the same video! Enforce programmatically via `assert len(used_vids) == len(set(used_vids))`, `assert len(used_photos) == len(set(used_photos))`, `assert len(used_webs) == len(set(used_webs))`, and `assert len(used_viz) == len(set(used_viz))`.
+- **100% Untouched Raw Voice Fidelity (v9.2 Permanent Law):** NEVER apply `afftdn`, `highpass`/EQ, `acompressor`, `loudnorm`, or ANY filter to the user's raw voiceover (`Raw/*.wav`), and NEVER cut or edit any section of the user's audio unless explicitly instructed by the user! Map beats via `silencedetect` on the untouched raw audio (`-0.12s` pre-cut lead + `0.26–0.32s` snappy entrances) and preserve the exact original voice untouched at unity `0 dB`.
+
+---
+
+## Permanent Premium Bengali Font Pack (`Brand Kit/Fonts/`)
+Visual specimen preview: [FONT_SPECIMEN_PREVIEW.png](file:///c:/Users/user/Desktop/videos/Brand%20Kit/Fonts/FONT_SPECIMEN_PREVIEW.png)
+- **Primary Bengali Display & Body:** `Lipighor_AdorNoirritVR.woff2` (Li Ador Noirrit Variable, Lipighor)
+- **Artistic Small Lead-In:** `CharuChandan-Regular.ttf` (fallback: `Lipighor_AlinurTumatul.woff2`)
+- **Ultra-Heavy Thumbnail / Impact:** `Lipighor_AlinurSangbadpatra2.woff2`
+- **English Tech / Brand Words:** `Poppins-Black.ttf` / `Poppins-ExtraBold.ttf` / `Poppins-Bold.ttf`
+- **Technical Rule:** ALWAYS inline local fonts as **Base64 `data:` URIs** in Chromium sprite scripts and verify `document.fonts` load status (`loaded === total`) with `letter-spacing: 0 !important;` — NEVER rely on `file:///` in `about:blank`, and NEVER use retired `Hind Siliguri` or `Noto Sans Bengali`.
+
+---
+
+## Permanently Banned Patterns (Never Ship Again!)
+- **NO** generic Tailwind/SaaS rounded dark cards (`border-radius: 16px`, thin colored top borders, `০১/০২/০৩` rounded number pills, rounded pill eyebrows, nested rounded dashboard boxes).
+- **NO** fabricated HTML news/article mockup cards when a real live website/article can be captured via Chromium CDP.
+- **NO** ugly skinny 3-column vertical portrait strips (`636×1080`) jammed together slicing subjects or colliding with pills.
+- **NO** blurry, pixelated, upscaled, watermarked, or low-resolution stock videos/images.
+- **NO** V8 cream `#F2EEE3` / dark-green `#0E4D3A` / lime `#C6F135` boxy slides or persistent bottom black subtitle bars (unless subtitles are explicitly requested).
+- **NO** heavy black fake AI drop shadows or crude programmer-coded SVG people/vehicles/drones.
+- **NO** audio filtering, denoising (`afftdn`), compression (`acompressor`), EQ, `loudnorm`, or unsolicited cuts on the user's raw voiceover (`Raw/*.wav`) — keep the user's voice 100% untouched unless the user explicitly requests a specific cut!
+
+---
+
+## Permanent Sound Effects (`sound effect\`) & Untouched-Voice Audio Mix (v9.2)
+- **100% Untouched Raw Voice:** Keep the user's exact `Raw/*.wav` audio completely unmodified (ZERO `afftdn`, ZERO `highpass`/EQ, ZERO `acompressor`, ZERO `loudnorm` on voice, ZERO unsolicited cuts). Resample losslessly (`soxr`, 48 kHz stereo PCM, unity `0 dB`) only for mixing, and encode final audio at transparent **`AAC 320k`** so zero hissing ("শিস শিস") or quality loss ever occurs.
+- **Real Studio WAV SFX Only (`c:\Users\user\Desktop\videos\sound effect\`):** Visual-sync strictly mapped per archetype (`01_whoosh_swipe/02_whoosh_fast.wav` on `gold_wipe`, `05_impact_hit/48_bass_hit.wav` on `gold_ring`, `04_text_title/37_text_pop.wav` on logo/spotlight reveals, `06_object_motion/64_paper_slide.wav` on `live_web`, `05_impact_hit/47_thud_soft.wav` on red-tape hits, `03_ui_click_pop/23_click_soft.wav` on gold kinetic hits, `11_story_outro/99_outro_chime.wav` + `A_friendly_social-me_#3-1794677049130.wav` on `host_intro`/`gold_outro`). ZERO random filler SFX!
+- **Gentle Balance Below Voice:** Sidechain-duck ONLY the subtle dark-investigative underscore underneath the untouched voice (NEVER touch the voice channel), keep mix cleanly below clipping (`TP <= -1.0 dBTP`) by adjusting ONLY music/SFX levels.
+- **Final Export Target:** `1920×1080`, `30 fps`, `H.264 High@L4.0 (yuv420p, bt709)`, `CRF 16`, **`AAC 48 kHz Stereo (320k)`**, `+faststart`.
