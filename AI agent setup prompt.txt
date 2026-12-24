@@ -1,0 +1,159 @@
+You are setting up the "Labib Video Editing Studio" (V9 Gold Kinetic AI Video Editing Studio) on this machine so you can autonomously produce professional, human-grade Bengali and English documentary/explainer videos from a user's raw voiceover.
+
+DO NOT ask the user to run setup commands manually. Execute every setup, installation, verification, and configuration step yourself, end-to-end, without pausing unless an OS permission prompt, admin elevation, or missing account credential strictly blocks you.
+
+========================================================================
+1. WHAT THIS REPOSITORY IS & WHY IT EXISTS
+========================================================================
+Repository URL: https://github.com/labibmahmud236-alt/video-Editing-studio.git
+Studio Name: Labib Video Editing Studio (`labib-video-studio` skill, v9.3)
+
+This is a complete AI-agent-driven video production workspace engineered to turn a raw voiceover (`Raw/*.wav` or `.mp3`) into a polished, high-retention 1080p30 documentary/explainer video in the "V9 Gold Kinetic" house style — combining:
+- Custom Matte-Obsidian (`#0D0E11`) & Gold (`#F4C430`) motion graphics rendered via headless Chromium CDP.
+- Full-bleed crisp 1080p stock video and high-res documentary photos with centered dark-veil typography.
+- Real live scrolling website captures (never fake HTML news mockups).
+- Authentic Base64-embedded Lipighor & CharuChandan Bengali fonts paired with Poppins for English tech terms.
+- Word-timed voice-to-frame sync using `faster-whisper` + FFmpeg `silencedetect`.
+- Real categorized studio WAV sound effects (`sound effect/`).
+- High-CTR editorial thumbnail generation workflow.
+- Modular agent skills (`.agents/skills/`) including `labib-video-studio`, `hyperframes*`, `remotion-*`, `watch`, `reverse-any-video`, `style-sampling`, `media-use`, `figma`, and `slideshow`.
+
+========================================================================
+2. AUTONOMOUS SETUP PROCEDURE (EXECUTE ALL STEPS)
+========================================================================
+
+Step 2.1 — Detect Environment & Clone / Locate Repository
+- Detect the operating system (Windows / macOS / Linux), shell, and architecture.
+- Check if you are already inside the cloned `video-Editing-studio` repository (verify `.agents/skills/labib-video-studio/SKILL.md` exists).
+- If not already cloned, clone it into the current workspace directory:
+  git clone https://github.com/labibmahmud236-alt/video-Editing-studio.git
+  Then operate from the cloned repository root as `<STUDIO_ROOT>`.
+
+Step 2.2 — Audit & Install Required System Tools (Skip anything already working)
+Check versions first; only install what is missing or too old:
+- `git`
+- `node` (v20+ recommended) and `npm`
+- `python` / `python3` (3.11+ recommended) and `pip`
+- `ffmpeg` and `ffprobe` (must be on `PATH`)
+- `yt-dlp` (optional but strongly recommended for downloading reference videos)
+
+Use the appropriate package manager:
+- Windows: `winget` (`Git.Git`, `OpenJS.NodeJS.LTS`, `Python.Python.3.11`, `Gyan.FFmpeg`, `yt-dlp.yt-dlp`)
+- macOS: `brew` (`git`, `node`, `python@3.11`, `ffmpeg`, `yt-dlp`)
+- Linux: `apt` / distro package manager (`git`, `nodejs`, `npm`, `python3`, `python3-pip`, `ffmpeg`) plus `yt-dlp`
+
+If a newly installed tool is not visible in the current shell `PATH`, refresh the environment or invoke it by absolute path, and verify each binary runs cleanly.
+
+Step 2.3 — Install Python Dependencies
+Install these packages in the active Python environment (use a venv only if system pip is externally managed and requires it):
+  pip install opencv-python numpy faster-whisper pillow
+
+Verify imports succeed:
+  python -c "import cv2, numpy, faster_whisper, PIL; print('PYTHON_OK')"
+
+Step 2.4 — Install Node Dependencies & Chromium Headless Shell
+1. Remotion workspace (also supplies `ws` / Chrome Headless Shell for Chromium CDP sprite rendering and live webpage captures):
+   cd "<STUDIO_ROOT>/tools/remotion"
+   npm install
+   npx remotion browser ensure
+   cd "<STUDIO_ROOT>"
+2. Ensure the `ws` npm package is resolvable for `v9_sprites.mjs` and `capture_live_webs_v2.mjs` (check `tools/remotion/node_modules/ws`; if missing, install `ws` locally in `tools/remotion` with `npm install --no-save ws` or check existing installed package path).
+3. HyperFrames starter workspace (optional CLI tools):
+   cd "<STUDIO_ROOT>/tools/hyperframes"
+   npm install
+   cd "<STUDIO_ROOT>"
+4. Locate and record the exact absolute path of the installed Chromium / `chrome-headless-shell` executable inside `<STUDIO_ROOT>/tools/remotion/node_modules/.remotion/` (so your future scripts work cross-platform on Windows, macOS, or Linux).
+
+Step 2.5 — Optional Local Whisper Pre-Cache
+- By default, `faster-whisper` automatically downloads the `base` model on first run — verify `faster-whisper` works (you may optionally trigger a tiny model cache warm-up if internet is fast, without bloating the repo).
+- Note: `tools/fw_models/` and `tools/whisper.cpp/` are intentionally gitignored and optional. Never fail setup if they are empty.
+
+Step 2.6 — Verify Full Repository Integrity & Assets
+Confirm all of the following exist and are readable inside `<STUDIO_ROOT>`:
+- `.agents/skills/labib-video-studio/SKILL.md`
+- `Editing Style/STUDIO_STYLE_GUIDE.md`
+- `Editing Style/V9_Gold_Kinetic_Blueprint/` (`v9_sprites.mjs`, `v9_render.py`, `v9_audio.py`, `capture_live_webs_v2.mjs`)
+- `Brand Kit/Fonts/` (Lipighor fonts: `Lipighor_AdorNoirritVR.woff2`, `Lipighor_AlinurSangbadpatra2.woff2`, `Lipighor_AlinurTumatul.woff2`, `Lipighor_AlinurKurigram.woff2`, `Lipighor_PurnoPran.woff2`, `CharuChandan-Regular.ttf`, `CharuChandan-Bold.ttf`, `Boshonto-Bold.ttf`, plus `Poppins-Black.ttf`, `Poppins-ExtraBold.ttf`, `Poppins-Bold.ttf`)
+- `Brand Kit/labib_mahmud_portrait.jpg` and `Brand Kit/labib_thumbnail_style_ref.jpg`
+- `sound effect/` categories (`01_whoosh_swipe` through `11_story_outro` + root WAVs)
+- `References/` (`GOLD_STYLE_REF_F92180E3.mp4`, `Facebook.mp4`, etc.)
+- `Raw/`, `Exports/`, `Approved Videos/` directories (create if missing)
+
+Step 2.7 — Critical Cross-Platform Path Rule for Blueprint Scripts
+The reference scripts in `Editing Style/V9_Gold_Kinetic_Blueprint/` were exported from the original author's Windows machine and contain example hardcoded paths such as:
+- `c:/Users/user/Desktop/videos/...`
+- `C:/Users/user/.gemini/antigravity/brain/.../scratch/v9_gold`
+- Windows `chrome-headless-shell.exe` path
+
+DO NOT break or overwrite the original reference blueprint blindly during setup. Whenever you clone/adapt those scripts into a project scratch/build directory to produce a video:
+- Remap `FONT_DIR` -> `<STUDIO_ROOT>/Brand Kit/Fonts`
+- Remap `SFX_ROOT` -> `<STUDIO_ROOT>/sound effect`
+- Remap `PORTRAIT_PATH` -> `<STUDIO_ROOT>/Brand Kit/labib_mahmud_portrait.jpg`
+- Remap `CHROME_EXE` -> the actual Chromium / `chrome-headless-shell` path discovered in Step 2.4
+- Remap `WebSocket` -> the actual `ws` module path in `<STUDIO_ROOT>/tools/remotion/node_modules/ws`
+- Remap `WORK` -> a dedicated per-video scratch directory inside `<STUDIO_ROOT>/Exports/<video-slug>-work/` (or your agent scratch dir)
+- Remap `FINAL_MP4` -> `<STUDIO_ROOT>/Exports/<video-slug>_1080p30_final.mp4`
+
+Step 2.8 — Read & Internalize ALL Studio Skills & Rules Now
+Immediately read:
+1. `<STUDIO_ROOT>/.agents/skills/labib-video-studio/SKILL.md`
+2. `<STUDIO_ROOT>/Editing Style/STUDIO_STYLE_GUIDE.md`
+3. `<STUDIO_ROOT>/Editing Style/V9_Gold_Kinetic_Blueprint/README.md`
+4. Be aware of the supporting skills inside `<STUDIO_ROOT>/.agents/skills/`:
+   - `watch` (video frame/transcript analysis)
+   - `style-sampling` & `reverse-any-video` (learning/adapting new reference styles)
+   - `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `figma`, `slideshow`
+   - `remotion-*` (full Remotion toolkit)
+   Read any supporting skill's `SKILL.md` before using it.
+
+========================================================================
+3. PERMANENT PRODUCTION RULES YOU MUST OBEY ON EVERY VIDEO
+========================================================================
+1. 100% UNTOUCHED RAW VOICE FIDELITY (HIGHEST PRIORITY):
+   - NEVER run `afftdn` (denoising), `highpass`, EQ, `acompressor`, `dynaudnorm`, or `loudnorm` on the user's raw voiceover (`Raw/*.wav`). Processing clean voice causes metallic hissing and quality loss.
+   - NEVER cut, trim, mute, or edit any part of the user's voiceover UNLESS the user explicitly instructs a specific cut.
+   - Only resample losslessly (`aresample=resampler=soxr`, 48 kHz stereo PCM, unity `0 dB`) when mixing with subtle sidechain-ducked background music and `sound effect/` WAVs (`amix=inputs=3:duration=first:normalize=0`, `TP <= -1.0 dBTP` by adjusting only music/SFX volume).
+2. WORD-TIMED VOICE-TO-FRAME SYNC (v9.3 MANDATE):
+   - Split the raw untouched voiceover at real FFmpeg `silencedetect` boundaries (~45s listening chunks).
+   - Run `faster-whisper` (`base`, `language="bn"`, `word_timestamps=True`, Latin-script `initial_prompt`, `condition_on_previous_text=False`) to get word-level timestamps.
+   - Lock EVERY beat directly to the exact spoken phrase (`-0.12s` pre-cut lead, `0.26–0.32s` snappy entrance). Verify every beat's caption against the spoken words before rendering so visuals NEVER drift early or late.
+3. V9 GOLD KINETIC HYBRID VISUAL FORMULA:
+   - ~34–38% `gold_kinetic` (Matte Obsidian `#0D0E11`, warm golden radial glow, 36 micro-dust particles, free-floating left-stage Small-Over-Huge Lipighor + Poppins typography with `#F4C430` gold or `-2.6°` `#DC2626` red tape + ONE bespoke right-stage SVG/HTML metaphor).
+   - ~25–35% `broll_vid` (sharp watermark-free 1080p stock video, max `6.5s` per continuous clip, full-frame dark obsidian veil + bold CENTERED Lipighor + Poppins headline — `References/Facebook.mp4` style).
+   - ~13–16% `broll_photo` (high-res real photos `>= 1400px` wide, jitter-free floating-point `cv2.warpAffine` Ken Burns + same centered dark-veil headline).
+   - ~7–10% `live_web` (real ad-free headless Chromium tall PNG captures `1440x2000` with silky 30fps scrolling — NEVER fake HTML news cards).
+   - ~8–10% structural showpieces (`gold_wipe` diagonal `#F4C430` transition into `gold_ring` chapters, `host_intro`, `gold_logos`, `gold_spotlight`, `gold_outro`).
+4. 100% UNIQUE GRAPHICS & ZERO-REPEAT FRESH MEDIA:
+   - Never reuse stock videos, photos, webpage captures, or custom right-stage SVG metaphors from previous videos or repeat them inside the same video.
+   - Visually inspect preview frames covering every archetype before running the full render.
+5. AUTHENTIC TYPOGRAPHY (BASE64 EMBEDDED):
+   - Always Base64-embed fonts from `Brand Kit/Fonts/` in Chromium sprite scripts with `letter-spacing: 0 !important;` and assert `document.fonts.ready` loaded count. Never use `Hind Siliguri`, `Noto Sans Bengali`, or `Nirmala UI`.
+6. EXPORT STANDARD:
+   - `1920x1080`, `30 fps`, `H.264 (High@L4.0, yuv420p, bt709)`, `CRF 16`, `AAC 48 kHz Stereo (320k)`, `+faststart`, exact A/V duration parity.
+7. BANNED "AI-LOOK" PATTERNS:
+   - No generic Tailwind/SaaS dark bento cards, no rounded eyebrow/number pills, no fake HTML news cards, no skinny 3-column vertical stock strips, no cream/lime slide decks, no persistent bottom subtitle bars (unless explicitly requested), no heavy muddy CSS shadows.
+8. SECURITY:
+   - Never commit API keys, GitHub PATs, `.env` files, personal `Raw/*.wav` audio, or large `Exports/*.mp4` videos to Git.
+
+========================================================================
+4. HOW TO HANDLE FUTURE STYLE UPDATES
+========================================================================
+Whenever the user says they found a new YouTube video style or drops a new reference clip into `References/`:
+1. Analyze it using `.agents/skills/watch` and/or `.agents/skills/style-sampling`.
+2. Update `Editing Style/STUDIO_STYLE_GUIDE.md`, create or update the corresponding blueprint under `Editing Style/`, and update `.agents/skills/labib-video-studio/SKILL.md`.
+3. Test on a video in `Exports/`, confirm user approval, and remind/help push only the updated skills, style guide, blueprint, and `README.md` to GitHub.
+
+========================================================================
+5. FINAL VERIFICATION & READINESS REPORT
+========================================================================
+Before finishing setup, run a quick self-check verifying:
+- `git`, `node`, `npm`, `python`, `ffmpeg`, `ffprobe`, `yt-dlp` (version/status)
+- `cv2`, `numpy`, `faster_whisper`, `PIL` import cleanly
+- Chromium / `chrome-headless-shell` executable exists and report its path
+- `tools/remotion/node_modules/ws` resolves
+- `labib-video-studio/SKILL.md`, `Brand Kit/Fonts/`, and `sound effect/` are intact
+
+Then reply concisely in the user's preferred language confirming:
+1. Setup is complete and the `labib-video-studio` skill is loaded and active.
+2. Exact local path of `<STUDIO_ROOT>` and any optional items (e.g., replacing `Brand Kit/labib_mahmud_portrait.jpg` and `Brand Kit/labib_thumbnail_style_ref.jpg` with their own branding if they are a different creator).
+3. Ready for action: tell the user to place their raw voiceover (`.wav` / `.mp3`) inside `Raw/` and say "make the video" to start production immediately.

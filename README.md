@@ -4,6 +4,17 @@ An AI-agent-driven video editing studio built around the **Labib Video Studio (`
 
 ---
 
+## One-Prompt AI Agent Setup (Zero Manual Hassle)
+
+You do **not** need to configure tools or explain this project manually to your AI agent.
+
+1. Open **[`AI agent setup prompt.txt`](./AI%20agent%20setup%20prompt.txt)** in this repository.
+2. Copy the **entire text** inside that file.
+3. Paste it directly into your AI agent (Antigravity, Claude Code, Cursor, Codex, etc.).
+4. The AI agent will automatically clone the repo, install dependencies, configure Chromium & Whisper, verify fonts and sound effects, load the `labib-video-studio` skill, and tell you when it is ready for your first voiceover in `Raw/`.
+
+---
+
 ## Repository Structure
 
 | Folder / File | Purpose |
