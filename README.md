@@ -1,6 +1,6 @@
 # Labib Video Editing Studio — AI Motion Graphics & Documentary Engine
 
-An AI-agent-driven video editing studio built around the **Labib Video Studio (`V9 Gold Kinetic`)** production standard. Clone this repository to produce high-retention Bengali & English documentary/explainer videos with custom motion graphics, real live website captures, Lipighor typography, word-timed voice sync, and studio sound design — or evolve the skill with new visual styles over time.
+An AI-agent-driven video editing studio built around the **Labib Video Studio** production standard with **two selectable house styles** — **Style 1: V9 Gold Kinetic** and **Style 2: Editorial Decoded** (paper-collage documentary). On every new voiceover the agent first shows sample previews of both styles and the user picks one before the full render. Clone this repository to produce high-retention Bengali & English documentary/explainer videos with custom motion graphics, real live website captures, Lipighor typography, word-timed voice sync, and studio sound design — or evolve the skill with new visual styles over time.
 
 ---
 
@@ -21,12 +21,12 @@ You do **not** need to configure tools or explain this project manually to your 
 
 | Folder / File | Purpose |
 |---|---|
-| **`.agents/skills/labib-video-studio/`** | Flagship production skill (`SKILL.md` v9.3) defining the complete Gold Kinetic workflow, zero-drift word-timed sync, untouched raw voice policy, and visual rules. |
+| **`.agents/skills/labib-video-studio/`** | Flagship production skill (`SKILL.md` v9.5) defining the two-style selection ritual, the complete Gold Kinetic workflow, zero-drift word-timed sync, untouched raw voice policy, and visual rules. |
 | **`.agents/skills/`** | Supporting studio skills (`hyperframes*`, `remotion-*`, `watch`, `reverse-any-video`, `style-sampling`, `media-use`, `figma`, `slideshow`) + `skills-lock.json`. |
-| **`Editing Style/`** | `STUDIO_STYLE_GUIDE.md` and `V9_Gold_Kinetic_Blueprint/` (`v9_sprites.mjs`, `v9_render.py`, `v9_audio.py`, `capture_live_webs_v2.mjs`). |
+| **`Editing Style/`** | `STUDIO_STYLE_GUIDE.md`, `V9_Gold_Kinetic_Blueprint/` (Style 1 engine) and `Editorial_Decoded_Style/` (Style 2 guide + animation cookbook). |
 | **`Brand Kit/`** | Verified Lipighor & Bangla Free Fonts (`Brand Kit/Fonts/`), Poppins fonts, portrait & thumbnail style references. |
 | **`sound effect/`** | Categorized studio WAV sound effects (`01_whoosh_swipe` through `11_story_outro`). |
-| **`References/`** | Style reference clips (`GOLD_STYLE_REF_F92180E3.mp4`, `Facebook.mp4`, etc.). |
+| **`References/`** | Style reference clips (`GOLD_STYLE_REF_F92180E3.mp4`, `Facebook.mp4`, etc.) and `style-samples/` (Style 1 vs Style 2 preview frames shown to the user for picking). |
 | **`Approved Videos/`** | Signed-off benchmark outputs. |
 | **`Raw/`** | Place your raw voiceovers (`.wav` / `.mp3`) and source footage here (ignored by Git except `README.md`). |
 | **`Exports/`** | Draft and final rendered `.mp4` outputs & thumbnails (ignored by Git except `README.md`). |

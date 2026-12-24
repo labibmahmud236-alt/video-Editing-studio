@@ -3,17 +3,21 @@ name: labib-video-studio
 description: Use before planning, researching, designing, or editing any video in this studio workspace, whenever the user provides a voiceover, script, raw clip, or asks to create or revise a YouTube video.
 ---
 
-# Labib Video Studio — Permanent Production Standard (v9.2 — 100% Untouched Raw Voice Fidelity + Zero-Drift Sync + Centered Cinema B-Roll + 100% Unique Graphics)
+# Labib Video Studio — Permanent Production Standard (v9.5 — Two Selectable Styles + Untouched Raw Voice + Word-Timed Sync + 100% Unique Graphics)
 
-## Overview & Default House Style Lock
-This skill defines the **mandatory, permanently locked default house style** for EVERY future Bengali & English YouTube video in `c:\Users\user\Desktop\videos`.
+## Overview — Two House Styles, User Picks Per Video (v9.5, 2026-12-25)
+This studio has **two permanent house styles** for Bengali & English YouTube videos. Neither replaces the other:
+- **Style 1 — V9 Gold Kinetic** (matte-obsidian/gold motion graphics; full spec in this file + `Editing Style/V9_Gold_Kinetic_Blueprint/`).
+- **Style 2 — Editorial Decoded** (paper-collage documentary: cream/deep-green/black canvases, build-not-cut scenes, physical data-viz, voice-locked count-ups; full spec in `Editing Style/Editorial_Decoded_Style/STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md`).
+
+**STYLE SELECTION RITUAL (mandatory, before anything else):** when the user provides audio/script and asks for a video, do NOT start the full render. First understand the topic, then present **sample previews of BOTH styles** — 2–3 representative frames per style rendered on the *same spoken beat* from the user's own audio (plus a 5–8s sample clip per style when feasible), using `References/style-samples/` as the visual reference for what each style looks like. The user picks Style 1 or Style 2; the entire video is then made in that style only — never mix the two systems inside one video. If the user already named a style in their request, skip the sample step and use it. Thumbnail rules (editorial collage, never the host's photo) apply whichever style is picked.
 
 **CANONICAL #1 APPROVED MASTER BENCHMARK (USER SIGNED OFF):**
 - **Master Video:** `Approved Videos/V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`
 - **Reusable Engine Blueprint:** `Editing Style/V9_Gold_Kinetic_Blueprint/` (`v9_sprites.mjs`, `v9_render.py`, `v9_audio.py`, `capture_live_webs_v2.mjs`)
 - **Foundational Graphic Style Ref:** `References/GOLD_STYLE_REF_F92180E3.mp4`
 
-**PERMANENT DIRECTIVE FROM LABIB MAHMUD:** Every future video MUST automatically replicate the exact visual style, rhythm, hybrid media balance, custom motion-graphics craft, typography, transitions, and sound design of **`V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`** — unless the user explicitly asks for a different style.
+**PERMANENT DIRECTIVE FROM LABIB MAHMUD:** Style 1 videos replicate the exact visual style, rhythm, hybrid media balance, custom motion-graphics craft, typography, transitions, and sound design of **`V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`**. Style 2 videos follow the Editorial Decoded guide instead. The user chooses per video via the Style Selection Ritual above; the common laws (untouched voice, word-timed sync, zero-repeat fresh media, thumbnail standard, export standard) bind both styles equally.
 
 ---
 
@@ -21,8 +25,8 @@ This skill defines the **mandatory, permanently locked default house style** for
 
 NEVER start coding, animating, or rendering before completing ALL 6 steps:
 
-1. **Read This Skill, Style Guide & V9 Blueprint:**
-   - Read `.agents/skills/labib-video-studio/SKILL.md`, `Editing Style/STUDIO_STYLE_GUIDE.md`, and clone/adapt the engine architecture from `Editing Style/V9_Gold_Kinetic_Blueprint/`.
+1. **Style Selection First, Then Read the Picked Style's Guide:**
+   - Run the Style Selection Ritual (Overview above): sample previews of Style 1 and Style 2 on the same spoken beat, user picks, then read that style's full guide — Style 1: this file + `Editing Style/STUDIO_STYLE_GUIDE.md` + clone/adapt `Editing Style/V9_Gold_Kinetic_Blueprint/`; Style 2: `Editing Style/Editorial_Decoded_Style/STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md` (same sprite/render engine family, different canvas/animation grammar).
 2. **100% Untouched Raw Voiceover Policy & Listening Map (v9.2 CRITICAL MANDATE — NEVER PROCESS OR EDIT THE USER'S VOICE!):**
    - **STRICTLY FORBIDDEN ON VOICEOVER:** NEVER apply `afftdn` (noise reduction), `highpass`/EQ, `acompressor`, `dynaudnorm`, or `loudnorm` / dynamic filters to the user's raw voiceover (`Raw/*.wav`)! Any denoising/compression/loudnorm pass causes metallic FFT hissing ("শিস শিস") and quality loss on clean studio audio.
    - **ZERO UNSOLICITED AUDIO EDITS:** NEVER cut, trim, mute, or alter a single sample of the user's audio file UNLESS the user **explicitly** instructs a specific cut (e.g. *"৩৫–৪০ সেকেন্ড কেটে দাও"*). If the user did not ask to edit the audio, use the exact original audio 100% untouched from start to finish (if you ever hear a possible unintentional duplicate or glitch, report it / ask first — NEVER silently modify or filter the voice!).
@@ -73,7 +77,7 @@ Every video MUST follow this proven V9 hybrid rhythm & visual balance inside ONE
 1. **BANNED — Generic Tailwind / SaaS Rounded Dark Cards:** NEVER build 3-column bento cards with thin colored top borders and rounded `০১/০২/০৩` number pills, rounded pill eyebrows, rounded left-bar bottom chips, or nested dark dashboard boxes.
 2. **BANNED — Fake News / Article Mockup Cards:** Whenever a real article, newspaper, blog, or webpage exists online, ALWAYS capture the real live page via Chromium CDP (`live_web`) instead of fabricating a fake HTML news card.
 3. **BANNED — Ugly Skinny 3-Column Vertical Stock Strips (`636×1080`):** NEVER cram 3 vertically cropped portrait videos side-by-side slicing subjects or colliding with pills.
-4. **BANNED — V8 Cream / Dark-Green / Lime Boxy Slides & Persistent Bottom Subtitle Bars:** NEVER revert to the cream `#F2EEE3` / dark-green / lime presentation-slide look or add a persistent black bottom subtitle bar unless explicitly requested.
+4. **BANNED — V8 Cream / Dark-Green / Lime Boxy Slides & Persistent Bottom Subtitle Bars (Style 1):** NEVER revert to the cream `#F2EEE3` / dark-green / lime presentation-slide look or add a persistent black bottom subtitle bar unless explicitly requested. (Style 2's cream *paper* canvas and one-line white subtitle are a different, deliberate system — allowed only inside Style 2, never as boxy slides.)
 5. **BANNED — Generic Google / Windows System Bengali Fonts:** NEVER use `Hind Siliguri`, `Noto Sans Bengali`, or Windows fallback `Nirmala UI`.
 6. **BANNED — ANY Cross-Video Graphic Reuse, Internal Visual Repetition, Blurry Stock, Recycled Media, Heavy Drop Shadows, or Crude Coded Drawings:**
    - **STRICT 100% UNIQUE PER-VIDEO GRAPHICS LAW (PERMANENT USER MANDATE):** NEVER copy, clone, or reuse ANY custom graphic, right-stage SVG visual metaphor (e.g. cracked padlock, shield silhouette, clock box, comparison box), or visual composition from ANY previous video! Every single video MUST have **brand-new, freshly authored, topic-unique graphics** AND zero internal repetition (`assert len(used_viz) == len(set(used_viz))`).
@@ -128,6 +132,8 @@ Visual specimen: `Brand Kit/Fonts/FONT_SPECIMEN_PREVIEW.png` (also copied in `to
 ---
 
 ## Learned Visual & Motion Techniques Log (Continuously Updated)
+- **2026-12-25 (v9.5 STYLE 2 "EDITORIAL DECODED" + STYLE SELECTION RITUAL — Direct User Mandate):**
+  - User had four Turag Decodes videos frame-analyzed (build-not-cut canvas scenes 10–40s, three-canvas color code, physical data-viz with voice-locked count-ups, logo walls landing on spoken names, document cards, stamp verdicts, ease-out restraint) and ordered it added as **Style 2** beside Style 1 — Style 1 must never be removed. New workflow: on every new audio, present sample previews of both styles on the same spoken beat and let the user pick before any full render (skip only if the user already named a style). Spec: `Editing Style/Editorial_Decoded_Style/STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md`; samples in `References/style-samples/`. Grammar learned, assets/frames never copied.
 - **2026-12-25 (v9.4 EDITORIAL-COLLAGE THUMBNAIL + NO HOST PHOTO — Direct User Mandate):**
   - User picked Turag Decodes-style editorial thumbnails (cream paper, huge black/red Bangla question headline, red tape label, red-circle subject photo, top category line, sepia city strip) as the new default — inspired-by, never copied — and explicitly banned his own photo/portrait from thumbnails. Variant A layout (headline left, subject right) approved on the AI-future video. Full spec in the Thumbnail Standard section above.
 - **2026-12-23 (v9.3 WORD-TIMED VOICE-TO-FRAME LOCK — Direct User Mandate):**

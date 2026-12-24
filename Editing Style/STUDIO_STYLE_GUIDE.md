@@ -1,6 +1,6 @@
 # Labib Video Studio — Living Editing Style Guide (v9.2 — Untouched Raw Voice Fidelity + Zero-Drift Sync + Centered Dark-Veil B-Roll + 100% Unique Graphics)
 
-This guide defines the **permanently locked default editing style for EVERY future video** in this studio, working alongside:
+This guide defines **Style 1 (V9 Gold Kinetic)**. Since v9.5 (2026-12-25) the studio has two selectable house styles: Style 1 below, and **Style 2 — Editorial Decoded** (`Editorial_Decoded_Style/STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md`). On every new audio the agent first presents sample previews of both styles on the same spoken beat (`References/style-samples/`), the user picks one, and the whole video is made in that style only. Common laws (untouched voice, word-timed sync, zero-repeat media, thumbnail standard, export) bind both. This guide works alongside:
 - **Permanent Agent Skill:** [SKILL.md](file:///c:/Users/user/Desktop/videos/.agents/skills/labib-video-studio/SKILL.md)
 - **#1 Approved Master Benchmark Video (User Signed Off):** [V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4](file:///c:/Users/user/Desktop/videos/Approved%20Videos/V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4)
 - **Reusable Engine Blueprint Scripts:** [V9_Gold_Kinetic_Blueprint/README.md](file:///c:/Users/user/Desktop/videos/Editing%20Style/V9_Gold_Kinetic_Blueprint/README.md)
@@ -56,6 +56,14 @@ Visual specimen preview: [FONT_SPECIMEN_PREVIEW.png](file:///c:/Users/user/Deskt
 - **Default thumbnail style** (user mandate, inspired by Turag Decodes @turagdecodes — never an exact/recognizable copy, always Labib's own branding): cream paper canvas `#F3EDE0` with subtle grain, thin top category line (`LABIB MAHMUD • AI • BANGLADESH`), huge 2-line black Bangla question headline (3–6 words, `Lipighor_AlinurSangbadpatra2`, one key phrase in signal red `#E8321E`, English words in Poppins-Black), rotated red tape sub-hook label, official brand logos in white rounded squares, one fresh topic photo inside a bold red circle on the right (~40%), small rotated Bangla tag badge, sepia city-street strip along the bottom.
 - **NEVER use Labib's own photo/portrait in thumbnails** (no host cutout/circle; portrait is for in-video `host_intro`/`gold_outro` only). Old torn-paper portrait thumbnail is retired unless explicitly requested.
 - Approved example: 2026-12-25 AI-future video Variant A (headline left, subject right), user-picked. Offer 2 variants when unsure.
+
+---
+
+## Style 2 — Editorial Decoded (summary; full spec in `Editorial_Decoded_Style/`)
+- Paper-collage documentary grammar learned from Turag Decodes frame analysis (2026-12-25), never copied assets/frames: three canvases only (cream paper = evidence/math, deep green = main argument, near-black navy = quote/risk), one signal-red accent, huge black/red Bangla headlines, chapter pill top-left, one-line white subtitle bottom-center.
+- **Build-not-cut pacing:** canvas scenes live 10–40s, elements accumulate/transform/shrink-to-corner/grey-out/strike-through; visual beat per clause (0.5–2.5s); hard cuts rare; transitions only cut / red-edge wipe / halftone dot wipe / canvas pan.
+- **Physical data-viz:** numbers get a body (waffle grid, money stack, dot wall, ghost-marker bar, pie draw) and count-ups land exactly on the spoken number; logos/cards/ticks land on their spoken names/clauses; every number carries a source/qualifier footnote.
+- Ease-out motion, almost no overshoot (stamp slam excepted), slow push-in on every scene, paper grain + slight card tilt + soft shadow. Recipes: `Editorial_Decoded_Style/ANIMATION_COOKBOOK.md`.
 
 ---
 
