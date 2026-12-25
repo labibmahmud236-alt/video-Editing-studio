@@ -1,10 +1,10 @@
 # Style 2 — Animation & Object Cookbook
 
-Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame analysis of four Turag Decodes videos (2026-12-25). Grammar only — every build must be freshly authored for Labib's topic; never copy a reference frame or asset.
+Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame analysis of four Turag Decodes videos (2026-12-25). **v9.7: the build law is `SHOT_BIBLE.md` (templates S01–S23 + decision table + `templates/` HTML starters); this cookbook supplies the animation mechanics inside those templates — where numbers disagree, the Shot Bible wins.** Grammar only — every build must be freshly authored for Labib's topic; never copy a reference frame or asset.
 
 **v9.6 pacing/quality globals (apply to every recipe, asserted):**
 - Meaningful visual change **every 2–3s**; **no static frame >5.0s**; ≥13 change-episodes/min; ≥110 visual beats per 8 min. Pre-render assert max-gap/episodes-per-min/median-interval and print them. A slow push-in alone is not a change; changes must move hero-area pixels (object/card/photo/number), not tiny labels.
-- Asset sizes: hero object/card 12–37% frame area; stock/photo ≥35% frame width or full-bleed; logos 80–90px list / 150–270px wall wordmarks / ≥130px hero; numbers 119–162px are the biggest text, headline ≈56–72px.
+- Asset sizes: hero object/card 12–37% frame area; stock/photo ≥35% frame width or full-bleed; logos 80–90px list / 150–270px wall wordmarks / ≥130px hero; serif headline 96–165px, hero numbers 96–215px are the biggest text, Bangla headline 56–118px (Shot Bible §3/§7).
 - Render native 1920×1080 **PNG** frames (no JPEG, no upscale), no grain/noise textures; export ABR floor `-b:v 20M -minrate 16M -maxrate 24M -bufsize 48M`, preset slow, `-g 60`, yuv420p tv-range bt709, AAC 320k; measured video bitrate ≥16 Mbps asserted with ffprobe.
 
 **Global motion rules (apply to every recipe):**

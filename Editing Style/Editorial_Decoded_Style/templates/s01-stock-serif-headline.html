@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- S01 Full-bleed stock plate + serif headline (SHOT_BIBLE.md §7 S01)
+     Stage 1920x1080. FONT EMBED (mandatory): replace the @font-face src placeholders
+     with Base64 data URIs built at render time from Brand Kit/Fonts/ :
+       Lipighor_AdorNoirritVR.woff2 (Bangla), editorial/playfair-700.ttf + playfair-600-italic.ttf,
+       editorial/plexmono-500.ttf, Poppins-Black.ttf. Assert document.fonts.ready loaded===total.
+     ASSET: PLACEHOLDER_STOCK = fresh moving stock clip >=1080p (Pexels/Pixabay/Mixkit),
+     veil + desaturate per Bible §5. Never reference footage. Timing: kicker->headline->
+     italic->rule stagger 0.25s; red phrase colourises on its spoken word; push-in 1->1.05. -->
+<html lang="bn"><head><meta charset="utf-8"><style>
+@font-face{font-family:Lipighor;src:url(data:font/woff2;base64,/*BASE64:Lipighor_AdorNoirritVR.woff2*/) format('woff2');font-weight:400 900}
+@font-face{font-family:Playfair;src:url(data:font/ttf;base64,/*BASE64:editorial/playfair-700.ttf*/) format('truetype');font-weight:700}
+@font-face{font-family:Playfair;src:url(data:font/ttf;base64,/*BASE64:editorial/playfair-600-italic.ttf*/) format('truetype');font-weight:600;font-style:italic}
+@font-face{font-family:PlexMono;src:url(data:font/ttf;base64,/*BASE64:editorial/plexmono-500.ttf*/) format('truetype');font-weight:500}
+*{margin:0;box-sizing:border-box}body{background:#070A0F}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Playfair,serif}
+.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) contrast(1.05);
+  animation:pushin 10s linear both}
+@keyframes pushin{from{transform:scale(1)}to{transform:scale(1.05)}}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,12,18,.78) 0%,rgba(6,12,18,.45) 48%,rgba(6,12,18,.18) 100%),
+  linear-gradient(0deg,rgba(6,12,18,.72) 0%,transparent 34%)}
+.pill{position:absolute;left:5.7%;top:9.9%;display:flex;align-items:center;gap:14px}
+.pill .chip{background:#F3EFE4;color:#101318;font:700 20px PlexMono;padding:5px 10px;border-radius:4px}
+.pill .name{font:700 25px Lipighor;color:#F3EFE4}
+.block{position:absolute;left:7%;top:38%;width:56%}
+.kicker{font:500 22px PlexMono;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD4}
+.headline{font-size:150px;font-weight:700;line-height:1.02;color:#F5F0E0;letter-spacing:-.01em;margin-top:22px}
+.headline .red{color:#F05030}.headline em{font-weight:600}
+.sub{font-size:66px;font-style:italic;font-weight:600;color:#EBE9D4;margin-top:18px}
+.rule{width:450px;height:3px;background:#F05030;margin-top:34px;transform-origin:left;animation:draw .6s .9s cubic-bezier(.22,.61,.36,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.credit{font:500 20px PlexMono;letter-spacing:.14em;text-transform:uppercase;color:#9AA0AA;margin-top:20px}
+.enter{animation:rise .55s cubic-bezier(.22,.61,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.15s}.d2{animation-delay:.4s}.d3{animation-delay:.65s}
+.subtitle{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:700 47px Lipighor;
+  color:#F5F0E0;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+</style></head><body><div class="stage">
+  <video class="plate" src="PLACEHOLDER_STOCK.mp4" autoplay muted loop playsinline></video>
+  <div class="veil"></div>
+  <div class="pill"><span class="chip">০১</span><span class="name">অধ্যায়ের নাম</span></div>
+  <div class="block">
+    <div class="kicker enter">PLACEHOLDER KICKER · SOURCE · DATE</div>
+    <div class="headline enter d1">Headline with one <span class="red">red phrase</span></div>
+    <div class="sub enter d2">italic serif second line</div>
+    <div class="rule"></div>
+    <div class="credit enter d3">FOOTAGE: PLACEHOLDER CREDIT</div>
+  </div>
+  <div class="subtitle">এক লাইনের বাংলা সাবটাইটেল এখানে বসবে</div>
+</div></body></html>

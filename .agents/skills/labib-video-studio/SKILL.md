@@ -3,12 +3,12 @@ name: labib-video-studio
 description: Use before planning, researching, designing, or editing any video in this studio workspace, whenever the user provides a voiceover, script, raw clip, or asks to create or revise a YouTube video.
 ---
 
-# Labib Video Studio — Permanent Production Standard (v9.6 — Two Selectable Styles + Reference-Exact Pacing/Asset Grammar + Bitrate-Floor Quality + Untouched Raw Voice + Word-Timed Sync)
+# Labib Video Studio — Permanent Production Standard (v9.7 — Two Selectable Styles + Style 2 SHOT BIBLE Exact-Grammar Law + Reference-Exact Pacing/Asset Grammar + Bitrate-Floor Quality + Untouched Raw Voice + Word-Timed Sync)
 
 ## Overview — Two House Styles, User Picks Per Video (v9.5, 2026-12-25)
 This studio has **two permanent house styles** for Bengali & English YouTube videos. Neither replaces the other:
 - **Style 1 — V9 Gold Kinetic** (matte-obsidian/gold motion graphics; full spec in this file + `Editing Style/V9_Gold_Kinetic_Blueprint/`).
-- **Style 2 — Editorial Decoded** (paper-collage documentary: cream/deep-green/black canvases, build-not-cut scenes, physical data-viz, voice-locked count-ups; full spec in `Editing Style/Editorial_Decoded_Style/STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md`).
+- **Style 2 — Editorial Decoded** (paper-collage documentary: cream/deep-green/black canvases, build-not-cut scenes, physical data-viz, voice-locked count-ups; full spec in `Editing Style/Editorial_Decoded_Style/SHOT_BIBLE.md` (v9.7, the law) + `STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md` + `templates/`).
 
 **STYLE SELECTION RITUAL (mandatory, before anything else):** when the user provides audio/script and asks for a video, do NOT start the full render. First understand the topic, then present **sample previews of BOTH styles** — 2–3 representative frames per style rendered on the *same spoken beat* from the user's own audio (plus a 5–8s sample clip per style when feasible), using `References/style-samples/` as the visual reference for what each style looks like. The user picks Style 1 or Style 2; the entire video is then made in that style only — never mix the two systems inside one video. If the user already named a style in their request, skip the sample step and use it. Thumbnail rules (editorial collage, never the host's photo) apply whichever style is picked.
 
@@ -18,6 +18,17 @@ This studio has **two permanent house styles** for Bengali & English YouTube vid
 - **Foundational Graphic Style Ref:** `References/GOLD_STYLE_REF_F92180E3.mp4`
 
 **PERMANENT DIRECTIVE FROM LABIB MAHMUD:** Style 1 videos replicate the exact visual style, rhythm, hybrid media balance, custom motion-graphics craft, typography, transitions, and sound design of **`V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`**. Style 2 videos follow the Editorial Decoded guide instead. The user chooses per video via the Style Selection Ritual above; the common laws (untouched voice, word-timed sync, zero-repeat fresh media, thumbnail standard, export standard) bind both styles equally.
+
+---
+
+## v9.7 Style 2 SHOT BIBLE Law (2026-12-25 — Direct User Mandate, Style 2 only)
+
+User was still not satisfied with the proof samples and supplied two reference videos with the order: when Style 2 is selected, build **exactly like those videos** — moving stock footage/images, company icons/logos, real-time animation and objects, all large and beautiful, locked to the voice. **Simplifying in our own way is BANNED.** The only limit: never copy their footage/frames/assets/text — the grammar/layout/typography/motion is measured and followed exactly, every asset fresh from free sources.
+
+- **Canonical spec:** `Editing Style/Editorial_Decoded_Style/SHOT_BIBLE.md` — unified catalog of **23 templates (S01–S23)** measured from the two reference videos (509s + 577s), each with a buildable recipe (layout %, sizes @1920×1080, hex, typography, asset spec/treatment, entrance/stagger/camera/hold/exit, voice-sync), plus canvas system, color semantic law (blue=closed/AI, red=open/danger, green=permitted), typography system, subtitle spec, chapter pill spec, pacing, asset sourcing pipeline, and a spoken-beat → template decision table. Reusable HTML starters in `Editorial_Decoded_Style/templates/` (S01, S09, S02/S11, S14/S10). Serif display headline + chapter pill + mono kicker are the default (second reference video's dominant grammar); the first video's sans-headline variant is documented as the alternative in the Bible.
+- **Beat plan must cite template codes:** every beat in the plan carries its S-code (S01–S23) chosen via the Bible decision table; no template twice in a row (callback S16/S21 excepted). A beat with no S-code = plan not ready.
+- **No simplification:** element sizes, logo sizes, stock/photo display sizes, stagger/count-up/strike timings and hold discipline follow the Bible numbers; shrinking elements to fit an easier build is a defect, not a style choice. v9.6 pacing + quality laws remain fully in force (change every 2–3s inside the 9–10s build-not-cut scene, static >5s banned, ≥16 Mbps measured, native PNG frames, no grain).
+- **Fonts:** Style 2 serif/mono/sans = Playfair Display + IBM Plex Mono + Inter (OFL, in `Brand Kit/Fonts/editorial/` with LICENSES.md), Bangla = Lipighor/CharuChandan, all Base64-embedded with `document.fonts.ready` assert. Subtitle = one line, no bar, 45–48px @1080p, bottom 91–95% zone; chapter pill top-left (off on hook/sting/credits).
 
 ---
 
@@ -54,7 +65,7 @@ User complaint that created this section: our Style 2 did not look like the refe
 NEVER start coding, animating, or rendering before completing ALL 6 steps:
 
 1. **Style Selection First, Then Read the Picked Style's Guide:**
-   - Run the Style Selection Ritual (Overview above): sample previews of Style 1 and Style 2 on the same spoken beat, user picks, then read that style's full guide — Style 1: this file + `Editing Style/STUDIO_STYLE_GUIDE.md` + clone/adapt `Editing Style/V9_Gold_Kinetic_Blueprint/`; Style 2: `Editing Style/Editorial_Decoded_Style/STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md` (same sprite/render engine family, different canvas/animation grammar).
+   - Run the Style Selection Ritual (Overview above): sample previews of Style 1 and Style 2 on the same spoken beat, user picks, then read that style's full guide — Style 1: this file + `Editing Style/STUDIO_STYLE_GUIDE.md` + clone/adapt `Editing Style/V9_Gold_Kinetic_Blueprint/`; Style 2: `Editing Style/Editorial_Decoded_Style/SHOT_BIBLE.md` (read first, cite S-codes in the beat plan) + `STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md` + `templates/` (same sprite/render engine family, different canvas/animation grammar).
 2. **100% Untouched Raw Voiceover Policy & Listening Map (v9.2 CRITICAL MANDATE — NEVER PROCESS OR EDIT THE USER'S VOICE!):**
    - **STRICTLY FORBIDDEN ON VOICEOVER:** NEVER apply `afftdn` (noise reduction), `highpass`/EQ, `acompressor`, `dynaudnorm`, or `loudnorm` / dynamic filters to the user's raw voiceover (`Raw/*.wav`)! Any denoising/compression/loudnorm pass causes metallic FFT hissing ("শিস শিস") and quality loss on clean studio audio.
    - **ZERO UNSOLICITED AUDIO EDITS:** NEVER cut, trim, mute, or alter a single sample of the user's audio file UNLESS the user **explicitly** instructs a specific cut (e.g. *"৩৫–৪০ সেকেন্ড কেটে দাও"*). If the user did not ask to edit the audio, use the exact original audio 100% untouched from start to finish (if you ever hear a possible unintentional duplicate or glitch, report it / ask first — NEVER silently modify or filter the voice!).
@@ -160,6 +171,10 @@ Visual specimen: `Brand Kit/Fonts/FONT_SPECIMEN_PREVIEW.png` (also copied in `to
 ---
 
 ## Learned Visual & Motion Techniques Log (Continuously Updated)
+- **2026-12-25 night (v9.7 STYLE 2 SHOT BIBLE — Direct User Mandate):**
+  - *USER ORDER*: still not satisfied with the Style 2 proof samples; supplied two reference videos and ordered exact copy-grammar — when Style 2 is selected, build exactly like those videos (moving stock, company icons/logos, real-time animation, objects, all large/beautiful/voice-locked); simplifying in our own way is banned. Limit: never their footage/frames/assets/text — grammar measured, assets fresh from free sources.
+  - *MEASURED*: Video 1 (509s) 52 template-segments/14 templates, graphic ~62%/moving stock ~24%/photo ~14%, cream `#F6F2EA`, green `#104A3F`, signal red `#FA3E1A`, electric blue `#2A36FE` AI-only, sans headline, no chapter pill. Video 2 (577s) 63 scenes/23 templates, graphic 53.6%/stock plate 33.4%/photo 13%, document exhibit most-used (×10), isometric metaphor ×5, cream `#EDE7DA`, navy `#0D121B`, red-orange `#F05030`, blue=closed/red=open-danger/green=permitted semantic law, serif display headline + mono kicker + chapter pill ~90% of scenes, entrance fade+rise 0.35–0.6s, logo stagger voice-locked 1.0–1.3s, count-up 1.2–1.6s ease-out, red-edge wipe ~0.5s. Scene mean 9–10s but builds inside (change every 2–3s) — reconciles build-not-cut with the v9.6 pacing law.
+  - *PERMANENT RULE*: `Editing Style/Editorial_Decoded_Style/SHOT_BIBLE.md` (23 templates S01–S23 with buildable recipes + decision table + pre-render assert checklist) is the Style 2 law; beat plans cite S-codes; HTML starters in `templates/`; serif+chapter-pill+mono-kicker default, sans variant documented; Playfair/Inter/IBM Plex Mono (OFL) added to `Brand Kit/Fonts/editorial/`. Proof frames on AI-kando Part 1 beats (S01 hook, S09 Grok document, S14 Google $1B, S20 verdict) rendered for user judgment.
 - **2026-12-25 night (v9.6 PACING + ASSET GRAMMAR + BITRATE-FLOOR QUALITY — Direct User Complaint):**
   - *USER COMPLAINT*: Style 2 did not match the Turag Decodes reference — company icons/stock footage/stock images were not used as beautifully/large as the reference, one frame held far too long (reference changes frame every 3–5s), and even after Premiere Pro HD conversion the video looked blurry/"ঝিরঝিরে" low-quality, hurting retention. User ordered: copy the reference grammar exactly for now (fresh assets), fix pacing, fix quality, update the skill on GitHub.
   - *MEASURED*: reference change-episodes every 2.8–3.5s median, longest in-body static gap ≈5.5s, 1–2% of runtime in >5s gaps; our Style 2 delivery 5.0s median, 11.0s longest gap, 28.3% in >5s gaps, 54 beats/777s. Quality: final encode 0.89 Mbps (CRF16 veryfast, keyint 250, yuvj420p), download 0.12 Mbps, JPEG-q93 sprite frames, repeating-gradient grain stripes, photo cards 15.5% of frame, logos 52px — despite 1920px sources and native-1080p frames.

@@ -36,3 +36,25 @@ entrances, sync), author every asset/headline fresh for Labib's topic.
   stagger 0.4–0.8s per logo on spoken names.
 - Type: the biggest text is always the number (**119–162px**); Bangla headline ≈59px,
   quote ≈48px, chapter pill ≈24px, subtitle ≈32px. Object/number leads, text supports.
+
+## v9.7 Shot Bible reference videos (user-supplied local files, 2026-12-25)
+
+Two further reference videos supplied by Labib locally (not in this repo, never commit
+them or their frames/assets/text). Shot-by-shot measured analysis of both was merged into
+`Editing Style/Editorial_Decoded_Style/SHOT_BIBLE.md` (23 templates S01–S23):
+
+- **Reference Video 1 (509s):** 52 template-segments, 14 templates; graphic canvas ~62%,
+  moving stock ~24%, photo ~14%; cream `#F6F2EA`, green `#104A3F`, dark `#070A0F`–`#181C27`,
+  signal red `#FA3E1A`, electric blue `#2A36FE` (AI/agent only), check green `#1F9C68`;
+  English grotesque sans headline, serif only for quote/document, one-line bar-less Bangla
+  subtitle, no chapter pill.
+- **Reference Video 2 (577s):** 63 scenes, 23 templates; graphic 53.6%, stock plate 33.4%,
+  photo 13%; document exhibit card most-used (×10), isometric metaphor ×5; cream
+  `#EDE7DA`–`#F2EDE2`, navy ink `#0D121B`, green `#0E4037`, red-orange `#F05030`, badge red
+  `#C01020`, blue=closed/red=open-danger/green=permitted semantic law; serif display
+  headline + mono kicker + chapter pill in ~90% of scenes; entrance fade+rise 0.35–0.6s,
+  logo stagger voice-locked 1.0–1.3s, count-up 1.2–1.6s ease-out, red-edge vertical wipe ~0.5s.
+
+Default grammar = Video 2 (serif + chapter pill + mono kicker); Video 1 sans variant is
+documented in the Shot Bible as the alternative. User order (v9.7): Style 2 = Shot Bible
+exactly, no simplification; assets always fresh from free sources.
