@@ -21,7 +21,7 @@ You do **not** need to configure tools or explain this project manually to your 
 
 | Folder / File | Purpose |
 |---|---|
-| **`.agents/skills/labib-video-studio/`** | Flagship production skill (`SKILL.md` v9.5) defining the two-style selection ritual, the complete Gold Kinetic workflow, zero-drift word-timed sync, untouched raw voice policy, and visual rules. |
+| **`.agents/skills/labib-video-studio/`** | Flagship production skill (`SKILL.md` v9.6) defining the two-style selection ritual, reference-exact pacing/asset-grammar laws, bitrate-floor quality export, the complete Gold Kinetic workflow, zero-drift word-timed sync, untouched raw voice policy, and visual rules. |
 | **`.agents/skills/`** | Supporting studio skills (`hyperframes*`, `remotion-*`, `watch`, `reverse-any-video`, `style-sampling`, `media-use`, `figma`, `slideshow`) + `skills-lock.json`. |
 | **`Editing Style/`** | `STUDIO_STYLE_GUIDE.md`, `V9_Gold_Kinetic_Blueprint/` (Style 1 engine) and `Editorial_Decoded_Style/` (Style 2 guide + animation cookbook). |
 | **`Brand Kit/`** | Verified Lipighor & Bangla Free Fonts (`Brand Kit/Fonts/`), Poppins fonts, portrait & thumbnail style references. |

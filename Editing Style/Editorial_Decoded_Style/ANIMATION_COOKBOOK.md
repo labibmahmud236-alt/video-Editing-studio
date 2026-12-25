@@ -2,6 +2,11 @@
 
 Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame analysis of four Turag Decodes videos (2026-12-25). Grammar only — every build must be freshly authored for Labib's topic; never copy a reference frame or asset.
 
+**v9.6 pacing/quality globals (apply to every recipe, asserted):**
+- Meaningful visual change **every 2–3s**; **no static frame >5.0s**; ≥13 change-episodes/min; ≥110 visual beats per 8 min. Pre-render assert max-gap/episodes-per-min/median-interval and print them. A slow push-in alone is not a change; changes must move hero-area pixels (object/card/photo/number), not tiny labels.
+- Asset sizes: hero object/card 12–37% frame area; stock/photo ≥35% frame width or full-bleed; logos 80–90px list / 150–270px wall wordmarks / ≥130px hero; numbers 119–162px are the biggest text, headline ≈56–72px.
+- Render native 1920×1080 **PNG** frames (no JPEG, no upscale), no grain/noise textures; export ABR floor `-b:v 20M -minrate 16M -maxrate 24M -bufsize 48M`, preset slow, `-g 60`, yuv420p tv-range bt709, AAC 320k; measured video bitrate ≥16 Mbps asserted with ffprobe.
+
 **Global motion rules (apply to every recipe):**
 - Ease-out cubic (`cubic-bezier(.22,.61,.36,1)` / `1-(1-t)^3`) unless stated; overshoot only for stamp slam and tiny logo pop.
 - Animation **lands on the spoken word/number** (start 0.3–1.0s before the cue, finish exactly on it). Verify against word timestamps before render.
@@ -48,7 +53,7 @@ Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame 
 
 ## 8. Logo wall stagger / logo cascade
 - **When:** voice names companies/products in a list.
-- **Build:** official logos (mono on canvas, or color in white rounded squares) fade+rise (~4px) one by one, ~0.4s apart, **in the exact order the voice names them**; a second row/group can land together on the summarizing phrase ("আটটা বড় কোম্পানি").
+- **Build:** official logos **large** (list icons 80–90px, wall wordmarks 150–270px wide, hero ≥130px; white tiles + shadow) fade+rise (~4px) one by one, **0.4–0.8s apart, in the exact order the voice names them**; a second row/group can land together on the summarizing phrase ("আটটা বড় কোম্পানি"). Small 52px logos are banned (v9.6).
 - **Sync:** each logo lands on its spoken name — this is the single most "human-edited" cue; never pre-show the full wall.
 
 ## 9. Document / website card
@@ -84,7 +89,10 @@ Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame 
 
 ---
 
-## Sync checklist (run before render)
+## Sync + pacing + quality checklist (run before render, assert after encode)
+- [ ] Beat-density assert passed: max static gap ≤5.0s, ≥13 change-episodes/min, median episode interval ≤3.5s, ≥110 visual beats per 8 min
+- [ ] Every asset meets size grammar (hero 12–37% area, photo/stock ≥35%W or full-bleed, logos ≥80px, number biggest text); stock/photo source ≥1920px asserted
+- [ ] Native 1920×1080 PNG frames, no grain texture; post-encode ffprobe video bitrate ≥16 Mbps, yuv420p tv-range, keyint 60
 - [ ] Every count-up ends on its spoken number (word timestamp ±0.15s)
 - [ ] Every logo/card/tick lands on its spoken name/clause
 - [ ] No element exits by vanishing; hand-offs use shrink/grey/strike/wipe

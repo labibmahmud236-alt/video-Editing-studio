@@ -1,11 +1,11 @@
 # Style 2 — Editorial Decoded (Paper-Collage Documentary)
 
-**Status:** Added 2026-12-25 (v9.5) at Labib Mahmud's request, alongside — never replacing — **Style 1: V9 Gold Kinetic**. Before every video the agent presents sample previews of both styles and the user picks one (see SKILL.md "Style Selection Ritual"). The whole video is then made in the picked style only; never mix the two systems inside one video.
+**Status:** Added 2026-12-25 (v9.5), tightened 2026-12-25 night (v9.6) after Labib rejected our first Style 2 delivery as not matching the reference (held frames, small assets, blurry after Premiere conversion). Alongside — never replacing — **Style 1: V9 Gold Kinetic**. Before every video the agent presents sample previews of both styles and the user picks one (see SKILL.md "Style Selection Ritual"). The whole video is then made in the picked style only; never mix the two systems inside one video.
 
-**Reference grammar learned from:** Turag Decodes (@turagdecodes) — four videos frame-analyzed 2026-12-25 (Vitamin D/B12 crisis, free-AI safety, course-vs-free-skill, encryption/NSA warning; 8:29–9:37 each). This guide encodes the *grammar* (canvas system, build-not-cut pacing, physical data-viz, voice-locked timing), never their frames, assets, text, logo sting, or exact compositions. Every asset, metaphor, and headline must be freshly authored for Labib's topic with Labib branding.
+**Reference grammar learned from:** Turag Decodes (@turagdecodes) — four videos frame-analyzed 2026-12-25, re-measured for pacing/asset sizes the same night (links + measured grammar: `References/TURAG_REFERENCE_LINKS.md`; reference videos are never committed). **Copy the grammar exactly** (pacing, sizes, entrances, sync — Labib's explicit instruction), never their frames, assets, text, logo sting, or exact compositions. Every asset, metaphor, and headline must be freshly authored for Labib's topic with Labib branding. Simplifying the grammar "in our own way" is what failed in v9.5 — do not do it.
 
 **Why it does not look AI-made (the three load-bearing ideas):**
-1. **Build, don't cut.** One canvas scene lives 10–40s; elements accumulate, transform, shrink to a corner, grey out, or get struck through — almost nothing vanishes and nothing is born from nowhere. Hard cuts are rare (12–16 in a ~9-minute video). Every frame is the child of the previous frame.
+1. **Build, don't cut — but never hold still.** One canvas scene lives 10–40s; elements accumulate, transform, shrink to a corner, grey out, or get struck through — almost nothing vanishes. Hard cuts are rare (0.2–1.8/min). **Inside the living canvas, a meaningful visual change lands every 2–3s** (measured reference: change-episodes 2.8–3.5s median, ≥13/min, longest in-body static gap ≈5.5s). Build-not-cut is continuity, not stillness.
 2. **Numbers get a physical body.** A percentage is a waffle grid filling red, money is a growing stack, a deadline is an old date struck through beside the new one, a moat literally dries up. Count-ups land exactly on the spoken number.
 3. **Restraint.** One big thing per frame, one accent color per scene, ease-out motion with almost no overshoot, paper grain + slight card tilt + soft shadow. The frame always moves a little (slow push-in), never bounces.
 
@@ -15,7 +15,7 @@
 
 | Canvas | Spec | Meaning / use |
 |---|---|---|
-| **Cream paper** | `#EDE6D6`–`#F2EEE3`, visible fiber/paper grain, soft vignette | Evidence, math, documents, checklists, data-viz |
+| **Cream paper** | `#EDE6D6`–`#F2EEE3`, soft vignette, **no repeating-gradient grain stripes / noise texture (v9.6 — the "ঝিরঝিরে" source)**; paper feel from color + card shadows | Evidence, math, documents, checklists, data-viz |
 | **Deep green** | center ~`#0B4A3E` → edges ~`#03211B`, faint dot-grid/blueprint lines | Main argument, explainers, object stage |
 | **Near-black navy** | `#0B0F1A`–`#161D2D` | Quotes, maps, risk/danger, night stock, end card |
 
@@ -25,7 +25,7 @@ Switching canvas signals a meaning shift; the viewer learns the code unconscious
 
 ## 2. Typography
 
-- **Headlines:** huge, tight, bold. Bengali punch-words and chapter titles in Base64-embedded `Lipighor_AlinurSangbadpatra2.woff2` / `Lipighor_AdorNoirritVR.woff2` (800); English editorial words in `Poppins-Black` (or an editorial serif italic for contrast words like *safety vs business*). One word/number per headline in signal red. At 1080p: headline ≈80–140px, hero numbers 120–220px.
+- **Headlines:** tight, bold, but **the number/object is bigger than the text** (measured reference). Bengali punch-words and chapter titles in Base64-embedded `Lipighor_AlinurSangbadpatra2.woff2` / `Lipighor_AdorNoirritVR.woff2` (800); English editorial words in `Poppins-Black`. One word/number per headline in signal red. At 1080p: **hero numbers 119–162px (biggest text on frame), Bangla headline ≈56–72px (hook punch ≤96px), quote ≈48px, chapter pill ≈24px, subtitle ≈32px**. Our old ~112px headlines over empty canvas are banned.
 - **Hierarchy is strict:** one hero element per frame → tiny uppercase English eyebrow label above it → small caption beside/below → tiny footnote bottom-left with source/date/qualifier (`illustrative`, `estimate only`, source name). Never two heroes competing.
 - **Numbers:** Bengali or Latin digits, consistent within a video; thousands separators; count-up values pass through "messy" intermediate values so they feel measured, not typed.
 - **Subtitle:** one-line white Bengali subtitle bottom-center, no bar, light shadow, exact spoken line (this is Style 2's signature text layer; drop only if the user asks). Reserve the bottom ~12% of frame for it in every layout.
@@ -52,7 +52,7 @@ Switching canvas signals a meaning shift; the viewer learns the code unconscious
 10. **`verdict`** — center punch frame: FAIL/PASS, `শর্টকাট = ০`, balanced two-sided summary (two portrait cards / two stacks), then comment CTA.
 11. **`end_card`** — near-black, channel wordmark, sources/disclaimer small print. (Labib's own wordmark — never imitate another channel's logo sting; a short original sting after the hook is allowed.)
 
-**Rhythm:** hook (question + one startling number, 40–60s) → optional short logo sting → numbered chapters (০১, ০২…) each opening on `photo_chapter` or a canvas reset → verdict → CTA → end card. Visual beat every 0.5–2.5s (new element per clause), canvas scene 10–40s, hard cuts rare.
+**Rhythm:** hook (question + one startling number, 40–60s) → optional short logo sting → numbered chapters (০১, ০২…) each opening on `photo_chapter` or a canvas reset → verdict → CTA → end card. **v9.6 Pacing Law: meaningful visual change every 2–3s, no static frame >5.0s, ≥13 change-episodes/min, ≥110 visual beats per 8 minutes, pre-render beat-density assert (max gap / episodes-per-min / median interval printed in sync report).** Canvas scene 10–40s with builds inside it; hard cuts rare (≤~1.5/min). Sentence-length held screens are banned — split long sentences into clause-level changes.
 
 ## 5. Animation & Voice-Sync Rules
 
@@ -62,9 +62,13 @@ Switching canvas signals a meaning shift; the viewer learns the code unconscious
 - **Transitions, only three:** hard cut, red-edge wipe, halftone dot wipe (~0.6–0.8s), plus canvas pan (camera slides to the neighboring canvas, 0.4–0.7s ease-in-out). No spin/zoom-blur/glitch.
 - Full recipes with timings: `ANIMATION_COOKBOOK.md` in this folder.
 
-## 6. Assets
+## 6. Assets (v9.6 Asset Grammar — measured sizes, copy exactly)
 
-- Fresh, topic-specific, zero-repeat across videos (same law as Style 1): stock video/photo (dark duotone or card treatment, never raw full-frame for long), official logos (mono version preferred on canvas, color in white squares for thumbnail), real document/website captures cropped as cards, maps, isometric/object renders.
+- Fresh, topic-specific, zero-repeat across videos (same law as Style 1). **Large or not at all** — small icons/photos on empty canvas are the v9.5 failure and are banned.
+- **Stock footage (moving, ≥1080p source asserted):** full-bleed darkened background (100% frame; same stock may live 12–28s while elements build over it), 50/50 split, inset card ≈23%W×22%H only as a secondary, or portrait card ≈35%W×71%H. Minimum **3 moving-stock/large-photo treatments per chapter, 4 stock/photo assets per 60s**.
+- **Stock photo:** source ≥1920px wide, displayed ≥35% frame width (portrait ≈35%W×71%H, landscape ≥45%W) or full-bleed duotone. Hero object/card **12–37% of frame area**; 3–8 element groups per frame (usually ~5); empty area 35–55%.
+- **Company logo/icon:** official, large — list icons ≈80–90px, wall wordmarks **150–270px wide**, hero mark ≥130px — white tiles + shadow, stagger **0.4–0.8s/logo landing on spoken names**. Every company named in voice appears at that moment.
+- **Website/document:** real capture ≥1440px (prefer 1920), large card ≥45%W, slow pan/scroll, red highlight/stamp on judgment word. Never fake.
 - Every number carries a source/qualifier footnote. If a claim is an estimate, the frame says so in small print — editorial honesty is part of the look.
 - Fonts Base64-embedded from `Brand Kit/Fonts/` (Lipighor/CharuChandan/Poppins), `letter-spacing: 0 !important` for Bengali, `document.fonts.ready` asserted. Never Hind Siliguri/Noto Sans Bengali.
 
@@ -74,7 +78,7 @@ Switching canvas signals a meaning shift; the viewer learns the code unconscious
 - **Word-timed voice-to-frame sync** verified per beat against spoken words.
 - **100% unique graphics/media**, zero-repeat within and across videos.
 - **Thumbnail:** editorial-collage standard (v9.4), Labib's own photo never in thumbnails.
-- **Export:** 1920×1080, 30fps, H.264 High yuv420p bt709, CRF 16, AAC 48kHz stereo 320k, +faststart, exact A/V parity.
+- **Export (v9.6 Quality Law):** 1920×1080, 30fps, H.264 High yuv420p **tv-range** bt709, **measured video bitrate ≥16 Mbps** via ABR floor (`-b:v 20M -minrate 16M -maxrate 24M -bufsize 48M`, preset slow, `-g 60`; CRF-only banned — it starved our flat frames to 0.89 Mbps), native-1920 **PNG** sprite frames (no JPEG intermediates/upscale), no grain/noise textures, AAC 48kHz stereo 320k, +faststart, exact A/V parity. Download versions ≥6–8 Mbps or labeled PREVIEW ONLY — DO NOT UPLOAD; upload master named `*_UPLOAD.mp4`.
 - Sound: continuous subtle music bed under voice (ducked), chapter-turn swell, very light pop/tick/whoosh only where a visual event earns it — restraint over filler. SFX from `sound effect/` only.
 
 ## 8. Banned in Style 2
@@ -83,5 +87,7 @@ Switching canvas signals a meaning shift; the viewer learns the code unconscious
 - Boxy slide decks, SaaS bento cards, rounded-pill dashboards (the cream canvas is *paper*, not a slide).
 - Per-word pop animations, bounce/overshoot entrances, rainbow palettes, more than one hero per frame.
 - Fake documents/news cards when the real one exists; numbers without source/qualifier.
-- Cutting to a brand-new scene every 3–4s (that is the AI-made tell this style exists to avoid).
+- Holding one static screen for a whole sentence (10–20s) — the v9.5 failure Labib rejected. Canvas continuity yes, stillness no: change every 2–3s, static gap never >5.0s.
+- Small assets: logos <80px, photo cards <35% frame width, hero object <12% frame area, huge headline over empty canvas.
+- Grain/noise textures, JPEG sprite frames, CRF-only encodes, sub-6 Mbps "download" versions presented as uploadable.
 - Labib's photo in thumbnails; host cutout floating over canvas scenes (portrait only as `quote_card`-style card if the script truly needs the host, or in outro).

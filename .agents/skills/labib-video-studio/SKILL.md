@@ -3,7 +3,7 @@ name: labib-video-studio
 description: Use before planning, researching, designing, or editing any video in this studio workspace, whenever the user provides a voiceover, script, raw clip, or asks to create or revise a YouTube video.
 ---
 
-# Labib Video Studio — Permanent Production Standard (v9.5 — Two Selectable Styles + Untouched Raw Voice + Word-Timed Sync + 100% Unique Graphics)
+# Labib Video Studio — Permanent Production Standard (v9.6 — Two Selectable Styles + Reference-Exact Pacing/Asset Grammar + Bitrate-Floor Quality + Untouched Raw Voice + Word-Timed Sync)
 
 ## Overview — Two House Styles, User Picks Per Video (v9.5, 2026-12-25)
 This studio has **two permanent house styles** for Bengali & English YouTube videos. Neither replaces the other:
@@ -18,6 +18,34 @@ This studio has **two permanent house styles** for Bengali & English YouTube vid
 - **Foundational Graphic Style Ref:** `References/GOLD_STYLE_REF_F92180E3.mp4`
 
 **PERMANENT DIRECTIVE FROM LABIB MAHMUD:** Style 1 videos replicate the exact visual style, rhythm, hybrid media balance, custom motion-graphics craft, typography, transitions, and sound design of **`V9_APPROVED_MASTER_ai-claude-curzon-hall-gold-kinetic.mp4`**. Style 2 videos follow the Editorial Decoded guide instead. The user chooses per video via the Style Selection Ritual above; the common laws (untouched voice, word-timed sync, zero-repeat fresh media, thumbnail standard, export standard) bind both styles equally.
+
+---
+
+## v9.6 Pacing, Asset-Grammar & Quality Laws (2026-12-25 — Direct User Mandate, bind BOTH styles)
+
+User complaint that created this section: our Style 2 did not look like the reference (small icons/photos, empty canvas, one frame held far too long) and looked blurry/"ঝিরঝিরে" after Premiere Pro HD conversion. Measured causes: 54 beats/777s (median beat 15.6s, 28.3% of runtime in >5s static gaps vs reference 1–2%), photo cards only ~15.5% of frame, logos 52px, JPEG-q93 sprite frames, repeating-gradient paper grain, and a CRF16/veryfast flat-frame encode at only **0.89 Mbps** (download version 0.12 Mbps) that breaks under Premiere/YouTube/Facebook re-encode. The laws below are numeric and asserted, not vibes.
+
+### PACING LAW (both styles; strictest in Style 2)
+- **No static frame longer than 5.0s, ever** (end card excepted). A meaningful visual change — new element, card build, count-up step, cutout/photo swap, logo landing, camera move with visible travel, stamp, strike-through — must land **every 2–3s**; visual-beat (change-episode) starts median **≤3.5s**, **≥13 episodes/min**, average beat **3–5s**.
+- Minimum visual beats: **≥110 for an 8-minute video** (scale: ≥14/min). A 13-minute video needs ≥180. Sentence-length beats (10–20s held screens) are BANNED — split every long sentence into clause-level visual changes locked to spoken words.
+- Build-not-cut does NOT mean hold-still: the canvas may live 25s+, but elements inside it change every 2–3s (reference hard cuts only 0.2–1.8/min, longest in-body static gap ≈5.5s). Slow push-in alone does not count as a change.
+- **Pre-render assert (fail = do not render):** from the timeline, assert `max_gap_between_visual_changes <= 5.0s`, `episodes_per_min >= 13`, `median_episode_interval <= 3.5s`. Print the numbers in the sync report.
+- Changes must be **big**: hero-area movement (object/card/photo/number), not tiny label swaps. Reference frame-diff MAD p90 is 10–26; ours was 5.45. If a change would be invisible at thumbnail size, it does not count.
+
+### ASSET GRAMMAR LAW (copy the reference grammar exactly; assets always fresh)
+- **Stock footage:** moving, ≥1080p source, watermark-free; full-bleed (100% frame, darkened, builds on top) or 50/50 split or large card (≥35%W). Never a small inset strip. Per chapter minimum: **3 moving-stock or large-photo treatments**; per 60s minimum **4 stock/photo assets**. Style 1 clip cap ≤6.5s/clip still applies; Style 2 stock background may live longer only while elements build over it every 2–3s.
+- **Stock photo:** source ≥1920px wide (assert), displayed **≥35% of frame width** (portrait card ≈35%W×71%H, landscape card ≥45%W) or full-bleed. Tiny 15%-of-frame photo cards are BANNED. White border + soft shadow + slight tilt on canvas; duotone/vignette full-bleed.
+- **Company logo/icon:** official logo, **large** — list icons ≈80–90px, wall wordmarks 150–270px wide, hero mark ≥130px — in white tiles with shadow, landing **one by one (0.4–0.8s stagger) exactly on spoken names**. 52px logos are BANNED. Every company named in voice gets its logo on screen at that moment; per chapter, all named companies appear.
+- **Website/document screenshot:** real capture only, displayed as a large card (≥45%W) with slow pan/scroll and red highlight/stamp on the judgment word; capture ≥1440px wide, prefer 1920. Never fake cards.
+- **Frame composition:** hero object/card **12–37% of frame area**; 3–8 element groups (usually ~5); empty area 35–55%; margins ≈5–6%W; bottom ~12%H reserved for subtitle (Style 2). Empty canvas with one small card + huge headline is BANNED — in the reference the **number/object is the biggest thing** (numbers 119–162px, Bangla headline ≈59px, hook punch ≤96px), text supports.
+- Reference study is mandatory for Style 2: `References/TURAG_REFERENCE_LINKS.md` (links only — never commit reference videos/frames; grammar copied exactly, assets/headlines fresh).
+
+### QUALITY / EXPORT LAW (Premiere-safe, re-encode-proof)
+- **Bitrate floor:** master 1080p30 video bitrate **≥16 Mbps measured** (ffprobe after encode — assert, don't assume). CRF alone starves flat graphic frames (CRF16 gave 0.89 Mbps; even CRF13 gave only 8.1 Mbps), so encode with an ABR floor: `-b:v 20M -minrate 16M -maxrate 24M -bufsize 48M`, preset **slow** (medium only if slow is infeasible, and say so), `-g 60` keyint, H.264 High@L4.0, `yuv420p` **tv-range** (never `yuvj420p` full-range — Premiere range mismatch), bt709 tags, AAC 48kHz stereo 320k, `+faststart`, exact A/V parity.
+- **No grain/noise patterns:** repeating-gradient paper grain, film grain, and micro-dust overlays that shimmer are BANNED as full-frame textures (they are the "ঝিরঝিরে" source and waste encoder bits). Paper feel comes from color/vignette/card shadows; any texture must be large-scale and static. Style 1 dust specks: keep sparse/large or drop.
+- **Native-resolution sprites:** render frames at native **1920×1080 PNG** (never JPEG intermediates, never 1280-upscale). Stock source ≥1080p asserted per asset.
+- **Download/preview versions:** never below **6–8 Mbps** video bitrate; anything smaller must be named/labeled **"PREVIEW ONLY — DO NOT UPLOAD"**. CRF34-style 0.12 Mbps downloads are BANNED.
+- **Delivery naming:** the upload master is named `*_1080p30_UPLOAD.mp4` (or delivery message states in one bold line which file to upload to YouTube/Facebook and which is preview-only). Never deliver an "hq" file that is lower bitrate than the final.
 
 ---
 
@@ -36,7 +64,7 @@ NEVER start coding, animating, or rendering before completing ALL 6 steps:
    - Also check `References/` for any newly added user reference videos; inspect contact sheets via `read_file` and log any new techniques below.
 4. **Proactively Source 100% Fresh SHARP Full-HD Media & Live Websites (Zero-Repeat):**
    - NEVER ask the user to find stock footage, photos, logos, or screenshots manually.
-   - Download fresh, topic-specific, watermark-free **Full HD (`1920×1080` preferred, never below crisp high-bitrate `1280×720`)** stock videos, high-res real photos (`>= 1400px` wide), official SVG/PNG brand logos, and **real live ad-free website captures** via `capture_live_webs_v2.mjs` (`1440×2000` tall PNGs for smooth 30fps scrolling).
+   - Download fresh, topic-specific, watermark-free **Full HD (`1920×1080` minimum source — assert per asset, v9.6)** stock videos, high-res real photos (`>= 1920px` wide), official SVG/PNG brand logos, and **real live ad-free website captures** via `capture_live_webs_v2.mjs` (prefer `1920` wide tall PNGs for smooth 30fps scrolling). Display sizes per the v9.6 Asset Grammar Law — large or not at all.
    - **Visually audit EVERY downloaded video, photo, and webpage capture via `read_file`** and reject any blurry, pixelated, watermarked, ad-cluttered, or off-topic asset before rendering.
 5. **Verify Real Premium Bengali Fonts Load 100% (Base64 Embedded — NEVER `file:///` Fallback!):**
    - Exclusively use our verified Lipighor / Bangla Free Font studio pack in `Brand Kit/Fonts/`.
@@ -67,7 +95,7 @@ Every video MUST follow this proven V9 hybrid rhythm & visual balance inside ONE
   - **NEVER estimate beat timestamps across 2–3 minute audio chunks!** Always split the cleaned voiceover at real `silencedetect` boundaries into **precision ~45-second listening chunks (`c00.mp3..cNN.mp3`)** paired with an exact `segment_map.txt` (`S001..SNNN` start/end timestamps) and map EVERY beat directly to the exact speech segment (`S_start`).
   - **Pre-Cut Lead (`-0.12s`) & Snappy Entrance (`0.26s`):** Start every visual cut **`0.10–0.15s` BEFORE** the first spoken syllable (inside the natural breath silence) and bring kinetic text/visuals to full clarity within `0.26–0.32s` so visuals NEVER arrive after the matching spoken sentence!
   - **MANDATORY WORD-TIMED ALIGNMENT VERIFICATION (v9.3 — NEVER SKIP):** A silence-based `Sxxx` guess is NOT proof of sync. Before rendering you MUST verify every beat's caption against the words actually spoken at that time (procedure in the v9.3 log entry below). A beat whose caption does not match its spoken segment MUST be moved to the segment where its first matching word is spoken, and chapter rings always start `2.0s` before the fixed start of the next beat.
-  - Crisp, fresh visual beats matching every narrative thought/sentence (`~3–7s` typical full beats, rapid `1.5–4.5s` hooks & kinetic punches, alternating cleanly between `broll_vid`, `gold_kinetic`, `broll_photo`, and `live_web` so viewers NEVER hit monotony).
+  - Crisp, fresh visual beats matching every narrative clause (**v9.6 Pacing Law: change every 2–3s, no static frame >5.0s, ≥13 change-episodes/min, ≥110 visual beats per 8 minutes, pre-render beat-density assert**; rapid `1.5–4.5s` hooks & kinetic punches, alternating cleanly between `broll_vid`, `gold_kinetic`, `broll_photo`, and `live_web` so viewers NEVER hit monotony).
   - **Major Section Transitions:** Fast **Diagonal Solid Gold `#F4C430` Parallelogram Whip-Wipe** (`gold_wipe`, `skewX(-15deg)`, `~0.35s`) into expanding `gold_ring` chapter cards; crisp hard cuts / snappy kinetic entrances between individual beats.
 - **Brand Logo Staging:** Mount EVERY official brand SVG/PNG inside a crisp pure-white rounded squircle (`border-radius: 22%`) with thin `#F4C430` golden rim and subtle warm back-glow.
 
@@ -117,7 +145,7 @@ Visual specimen: `Brand Kit/Fonts/FONT_SPECIMEN_PREVIEW.png` (also copied in `to
   - `gold_kinetic` (`hl="red"`) → `05_impact_hit/47_thud_soft.wav` (`-19.0 dB`); (`hl="gold"`) → `03_ui_click_pop/23_click_soft.wav` (`-21.5 dB`)
   - `gold_outro` → `11_story_outro/99_outro_chime.wav` (`-17.0 dB`)
 - **Gentle Balance Underneath Untouched Voice:** Layer subtle dark-investigative ambient underscore and visual-synced studio SFX gently **below the untouched raw voice** (sidechain-duck ONLY the background music track using the raw voice as sidechain trigger — NEVER run any compressor/filter on the voice track itself! Mix with `amix=inputs=3:duration=first:normalize=0` and verify zero clipping `TP <= -1.0 dBTP` by adjusting ONLY music/SFX volume if needed — NEVER applying `loudnorm` to the voice!).
-- **Video & Transparent Audio Export Standard:** `1920×1080`, `30 fps`, `H.264 (High@L4.0, yuv420p, bt709)`, `CRF 16`, high-bitrate transparent **`AAC 48 kHz Stereo (320k)`** (zero compression artifacts!), `+faststart`, exact audio/video duration parity.
+- **Video & Transparent Audio Export Standard (v9.6 bitrate floor):** `1920×1080`, `30 fps`, `H.264 (High@L4.0, yuv420p tv-range, bt709)`, **measured video bitrate ≥16 Mbps** via ABR floor (`-b:v 20M -minrate 16M -maxrate 24M -bufsize 48M`, preset slow, `-g 60` — CRF alone starves flat frames and is banned as the only rate control), native-1920 PNG sprite frames (no JPEG intermediates, no upscale), no full-frame grain/noise textures, high-bitrate transparent **`AAC 48 kHz Stereo (320k)`**, `+faststart`, exact audio/video duration parity. Download versions ≥6–8 Mbps or labeled PREVIEW ONLY; upload master named `*_UPLOAD.mp4`.
 
 ---
 
@@ -132,6 +160,10 @@ Visual specimen: `Brand Kit/Fonts/FONT_SPECIMEN_PREVIEW.png` (also copied in `to
 ---
 
 ## Learned Visual & Motion Techniques Log (Continuously Updated)
+- **2026-12-25 night (v9.6 PACING + ASSET GRAMMAR + BITRATE-FLOOR QUALITY — Direct User Complaint):**
+  - *USER COMPLAINT*: Style 2 did not match the Turag Decodes reference — company icons/stock footage/stock images were not used as beautifully/large as the reference, one frame held far too long (reference changes frame every 3–5s), and even after Premiere Pro HD conversion the video looked blurry/"ঝিরঝিরে" low-quality, hurting retention. User ordered: copy the reference grammar exactly for now (fresh assets), fix pacing, fix quality, update the skill on GitHub.
+  - *MEASURED*: reference change-episodes every 2.8–3.5s median, longest in-body static gap ≈5.5s, 1–2% of runtime in >5s gaps; our Style 2 delivery 5.0s median, 11.0s longest gap, 28.3% in >5s gaps, 54 beats/777s. Quality: final encode 0.89 Mbps (CRF16 veryfast, keyint 250, yuvj420p), download 0.12 Mbps, JPEG-q93 sprite frames, repeating-gradient grain stripes, photo cards 15.5% of frame, logos 52px — despite 1920px sources and native-1080p frames.
+  - *PERMANENT RULE*: v9.6 Pacing / Asset Grammar / Quality Laws above (numeric, asserted pre-render and post-encode). Reference links + measured grammar in `References/TURAG_REFERENCE_LINKS.md`; reference videos never committed (copyright).
 - **2026-12-25 (v9.5 STYLE 2 "EDITORIAL DECODED" + STYLE SELECTION RITUAL — Direct User Mandate):**
   - User had four Turag Decodes videos frame-analyzed (build-not-cut canvas scenes 10–40s, three-canvas color code, physical data-viz with voice-locked count-ups, logo walls landing on spoken names, document cards, stamp verdicts, ease-out restraint) and ordered it added as **Style 2** beside Style 1 — Style 1 must never be removed. New workflow: on every new audio, present sample previews of both styles on the same spoken beat and let the user pick before any full render (skip only if the user already named a style). Spec: `Editing Style/Editorial_Decoded_Style/STYLE_GUIDE.md` + `ANIMATION_COOKBOOK.md`; samples in `References/style-samples/`. Grammar learned, assets/frames never copied.
 - **2026-12-25 (v9.4 EDITORIAL-COLLAGE THUMBNAIL + NO HOST PHOTO — Direct User Mandate):**
