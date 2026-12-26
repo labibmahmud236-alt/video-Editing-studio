@@ -1,4 +1,4 @@
-# Style 2 — Editorial Decoded SHOT BIBLE (v9.8, 2026-12-27 — v9.7 templates + v9.8 correctness/ledger/transition/logo/label/readable-pacing laws)
+# Style 2 — Editorial Decoded SHOT BIBLE (v9.9, 2026-12-27 — v9.7 templates + v9.8 correctness/ledger/transition/logo/label laws + v9.9 surgical-fix law & original pacing restored; v9.8 readable-pacing merge cancelled)
 
 **এটাই Style 2-এর আইন।** User-এর নির্দেশ (2026-12-25): Style 2 select করলে হুবহু reference
 ভিডিওগুলোর মতো বানাতে হবে — stock footage/image, company icon/logo, real-time animation,
@@ -6,13 +6,14 @@ object সব মনোমুগ্ধকরভাবে, বড় আকার
 সীমা একটাই: reference-এর footage/frame/asset/text copy নয় — grammar/layout/typography/
 motion হুবহু মেপে recipe, প্রতিটি asset fresh free source থেকে।
 
-**v9.8 আইন (2026-12-27, user-এর অভিযোগ থেকে — দুই style-এই প্রযোজ্য, বিস্তারিত SKILL.md v9.8 §1–§6):**
+**v9.9 আইন (2026-12-27, user-এর সংশোধন থেকে — দুই style-এই প্রযোজ্য, বিস্তারিত SKILL.md v9.9 §1–§7):**
 1. **Geometry assert:** arc/rainbow/line/path-এর stroke সবসময় path-এর ওপরেই; round cap চাপা/squashed হবে না — অসম scale (`scaleX != scaleY`, `preserveAspectRatio="none"`) নিষেধ, cap-এর জায়গা (≥ stroke-width/2+2px padding) clip নয়; render-এর আগে start/mid/end frame audit-এ geometry যাচাই, fail = render নয়।
 2. **Zero-repeat ledger:** এক ভিডিওর ভেতরে ও ভিডিওর পর ভিডিও stock footage/image, ব্যক্তির ছবি, AI-বানানো frame/screen কোনোটাই দুইবার নয়; প্রতিটি frame-এর জন্য আলাদা asset খুঁজে download / নতুন করে বানানো, একই ব্যক্তি হলে প্রতিবার আলাদা ছবি; asset ledger-এ নাম+hash+কোন ভিডিওতে ব্যবহৃত লিখে pre-render assert — duplicate hash/নাম থাকলে fail।
 3. **Transition grammar:** লাল দাগ/রেখা একা উঠে শেষ হবে না — রেখা wipe-এর ধার: দাগ যত এগোবে পেছনে নতুন frame reveal, পুরনো মুছবে; সব জায়গায় একই transition নয়, CapCut-ধাঁচের varied transition (wipe, slide/push, fade/dissolve, zoom, mask reveal) যেখানে যেটা মানায়, পরপর একই transition নয়।
 4. **Spoken-company-only logo:** শুধু যেই কোম্পানি/বিষয়ের কথা বলা হচ্ছে তারই logo/ছবি; অন্য কোম্পানির logo কখনো নয়; ব্যতিক্রম শুধু তুলনা/তালিকা beat যেখানে সব নামই voice-এ বলা হচ্ছে; pre-render assert: beat-এর logo তালিকা spoken নামের সাথে হুবহু মিলবে।
 5. **Label overflow assert:** bar/chart-এর ভেতরের লেখা bar-এর ভেতরেই থাকবে; label width মেপে font/position/bar ঠিক করা, label bbox bar bbox-এর ভেতরে (≥8px padding, mid-grow অবস্থাসহ) না থাকলে fail।
-6. **Readable pacing (v9.6 সংশোধন):** আগের 2–3s change-এর চাপ, median ≤3.5s, ≥13 episode/min, ≥110 beat/8min, static >5s নিষেধ — সব বাতিল (user: frame আসতে না আসতেই চলে যায়)। নতুন মডেল: scene গড় 6–10s, scene-এর ভেতরে build/change 3–5s ব্যবধানে, কোনো অর্থবহ frame/screen 2.5s-এর কম নয়, static frame 10s-এর বেশি নয়; assert: median visual hold 3.5–5s, min hold ≥2.5s, max static ≤10s; 7–8 মিনিটে মোটামুটি 60–90 visual beat।
+6. **Original pacing বহাল (v9.9 — v9.8 readable-pacing merge বাতিল):** original ভিডিওর pacing-ই standard — beat গড় ~3s (153 beat/448s), build-not-cut scene-এর ভেতরে build/change প্রতি 2–3s, median episode interval ≤3.5s, ≥13 episode/min, ≥110 beat/8min, static frame >5.0s নিষেধ (end card ব্যতিক্রম); assert: `max_gap_between_visual_changes <= 5.0s`, `episodes_per_min >= 13`, `median_episode_interval <= 3.5s`। **Beat merge করে scene লম্বা করা বা beat-কে mini build-card-এ নামিয়ে আনা নিষেধ**, user স্পষ্ট করে না বললে (153 beat merge করে 73 scene করা v9.8 version user বাতিল করেছে)।
+7. **Surgical-fix আইন (v9.9):** style ঠিক থাকলে শুধু নির্দিষ্ট সমস্যা surgical fix, style/pacing/layout বদলানো নিষেধ — user যেই সমস্যাগুলো বলবে শুধু সেগুলোই সবচেয়ে ছোট বদলে ঠিক করো, নিজের beat/scene-এর ভেতরেই; style/pacing/layout/scene structure/beat সংখ্যা/template বদল user না বললে নিষেধ; বড় বদল লাগবে মনে হলে আগে user-কে জিজ্ঞেস করো।
 
 **ভিত্তি:** দুটি user-সরবরাহকৃত reference ভিডিওর shot-by-shot measured analysis
 (Video 1: 509s, 52 template-segment, 14 template; Video 2: 577s, 63 scene, 23 template)।
@@ -101,14 +102,14 @@ Bengali banned (studio law)। সব font Base64 embed, `document.fonts.ready` 
   spoken beat অনুযায়ী যোগ হয়, আগেরটা থাকে / dim (40–60%) হয় / ছোট হয়ে কোণে সরে
   (0.6–1.0s morph) / grey হয়ে যায় / strike হয়। Hard cut বিরল (reference-এ
   scene>0.3 cut মাত্র 15–17টি পুরো ভিডিওতে) — canvas রঙ বদলালেই।
-- **Readable pacing (v9.8 — v9.6-এর 2–3s চাপ বাতিল):** user-এর অভিযোগ "frame আসতে
-  না আসতেই চলে যায়" — তাই scene গড় 6–10s, ভেতরে **build/change প্রতি 3–5s**,
-  **কোনো অর্থবহ frame/screen 2.5s-এর কম নয়** (পড়া/দেখার সময়), **static frame
-  10s-এর বেশি নয়** (end card ব্যতিক্রম)। Assert: median visual hold 3.5–5s,
-  min hold ≥2.5s, max static ≤10s; 7–8 মিনিটে ~60–90 visual beat। পুরনো
-  ≥110 beat/8min ও median ≤3.5s আইন প্রতিস্থাপিত। Slow push-in একা change নয়;
-  hold-still-ও নয় — লম্বা বাক্য clause-level build-এ ভাঙো, কিন্তু প্রতিটি settled
-  composition অন্তত 2.5s পড়ার সময় পাবে।
+- **Original pacing (v9.9 — v9.8 readable-pacing merge বাতিল):** original
+  pacing-ই standard: beat গড় ~3s (153 beat/448s), scene-এর ভেতরে
+  **build/change প্রতি 2–3s**, median episode interval ≤3.5s, ≥13 episode/min,
+  ≥110 beat/8min, **static frame 5.0s-এর বেশি নয়** (end card ব্যতিক্রম)।
+  Assert: `max_gap_between_visual_changes <= 5.0s`, `episodes_per_min >= 13`,
+  `median_episode_interval <= 3.5s`। **Beat merge করে scene লম্বা করা বা
+  beat-কে mini build-card-এ নামানো নিষেধ** (user না বললে)। Slow push-in একা
+  change নয়; hold-still-ও নয় — লম্বা বাক্য clause-level build-এ ভাঙো।
 - **Entrance:** fade + rise 12–24px, **0.35–0.6s** ease-out `cubic-bezier(.22,.61,.36,1)`;
   card-এ সঙ্গে rotate −2°→0° + scale .96→1 ("paper placed on a desk")। Bounce/overshoot/
   elastic কখনো নয়।
@@ -116,7 +117,7 @@ Bengali banned (studio law)। সব font Base64 embed, `document.fonts.ready` 
   list row 1.5–3s; এক group-এর ভিতরে (bar/icon) 0.08–0.15s; checklist 0.3–0.6s।
   দুটি unrelated element একই 0.3s window-তে ঢুকবে না।
 - **Count-up:** 0→target **1.2–1.6s** easeOutCubic (বড় সংখ্যায় সর্বোচ্চ 2.5s), spoken
-  number শেষ হওয়ার মুহূর্তে land করে, তারপর ≥2.5s hold (v9.8); unit/source line পরে fade-in।
+  number শেষ হওয়ার মুহূর্তে land করে, তারপর ≥2s hold; unit/source line পরে fade-in।
 - **Strikethrough:** লাল রেখা বাঁ→ডান ~0.4s/row, উপর→নিচ; row text একই সঙ্গে grey/red
   desaturate; শেষ strike-এর ~0.8s পরে badge stamp।
 - **Highlight/outline:** marker wash বাঁ→ডান ~0.5s; hand-drawn লাল rounded-rect outline
@@ -136,10 +137,10 @@ Bengali banned (studio law)। সব font Base64 embed, `document.fonts.ready` 
   (e) mask reveal (shape/text/object mask), (f) halftone dot wipe / canvas pan /
   canvas বদলে hard cut। **পরপর একই transition নয়**, একটাই transition পুরো
   ভিডিও জুড়ে নয়; beat plan-এ প্রতি cut-এর transition type লেখা ও assert।
-- **Hold discipline (v9.8):** শেষ build step-এর পর পূর্ণ composition অন্তত 2.5s hold
-  ("read the evidence" pause — পড়া/দেখার সময় বাধ্যতামূলক), সাধারণত 3.5–5s;
-  static gap 10s ছাড়াবে না। Scene কখনো motion-এর মাঝখানে শেষ নয়, আবার
-  composition বসতে না বসতেই পরেরটায় লাফও নয়।
+- **Hold discipline (original pacing, v9.9):** শেষ build step-এর পর পূর্ণ
+  composition 2–5s hold ("read the evidence" pause) — কিন্তু সেই hold-এর
+  ভিতরেও subtitle বদল + push-in/build চলবে; static gap 5.0s ছাড়াবে না।
+  Scene কখনো motion-এর মাঝখানে শেষ নয়। Beat merge করে hold লম্বা করা নিষেধ।
 - **Voice-sync:** element আসে ঠিক যে শব্দে তার কথা বলা হয় সেই মুহূর্তে (−0.12s pre-cut
   studio law); নাম বলা = logo আসা, সংখ্যা বলা = count-up land, প্রশ্ন বলা = "?" / outline।
 
@@ -246,7 +247,7 @@ camera / hold / exit / voice-sync। সাধারণ motion §4, রঙ §2, 
 - **কখন:** intro-র পরে channel পরিচিতি, end-card callback। Video2 E (2s)।
 - **Layout:** dark textured canvas; লাল rounded-square app-icon ~96px (radius 22%) +
   Inter 800 wordmark বাঁ-কেন্দ্রে। **Labib-এর নিজের branding** — reference sting copy নয়।
-- **Motion:** icon+wordmark fade-rise 0.4s, keyhole/wipe reveal পরের scene-এ। Hold ≥2.5s (v9.8 min hold)।
+- **Motion:** icon+wordmark fade-rise 0.4s, keyhole/wipe reveal পরের scene-এ। Hold 2s।
 
 ### S06 — Cream split: photo card + ledger rows
 - **কখন:** "কোম্পানি কী নিয়ন্ত্রণ করে" itemised, তারপর owned alternative। Video2 F (2×, 11s)
@@ -350,7 +351,7 @@ camera / hold / exit / voice-sync। সাধারণ motion §4, রঙ §2, 
   draw-on 0.8–1.5s, dot ঢেউয়ে। Agent-loop variant: কেন্দ্রে blue বৃত্ত d ~225px
   (`#2A36FE`), ring + 3 cream pill label।
 - **Asset:** নিজে আঁকা SVG/CSS-3D sprite; spring/bounce নয়, ease-out cubic। **Hold:** 7–34s
-  (সবচেয়ে লম্বা scene এখানেই, কিন্তু ভেতরে build/change প্রতি 3–5s, প্রতিটি settled state ≥2.5s hold — v9.8)।
+  (সবচেয়ে লম্বা scene এখানেই, কিন্তু ভেতরে build/change প্রতি 2–3s — original pacing, v9.9)।
 
 ### S14 — Physical count-up / radial number / dot-field
 - **কখন:** scale shock number, শতাংশের শারীরিক রূপ। Video2 N (3×, 4.5%) + Video1 T8।
@@ -373,7 +374,7 @@ camera / hold / exit / voice-sync। সাধারণ motion §4, রঙ §2, 
   message pill, ডানে বড় cream বৃত্ত d ~285px প্রাপক। পাতলা 1.5–3px line `#3A4356`,
   mono label 18–21px।
 - **Motion:** element voice অনুযায়ী একে একে, line draw 0.4–0.8s করে, message pill morph
-  হয়ে সরে। **Hold:** 2.5–10s (v9.8 min hold ≥2.5s)।
+  হয়ে সরে। **Hold:** 2–10s।
 
 ### S16 — Evidence constellation / verdict node
 - **কখন:** মাঝপথ সারাংশ-প্রশ্ন, শেষের দর্শক-প্রশ্ন/verdict। Video1 T7 (3×)।
@@ -421,7 +422,7 @@ camera / hold / exit / voice-sync। সাধারণ motion §4, রঙ §2, 
   item ~39px, লাল mono sub-tag, hairline; composition বাঁ-কেন্দ্রে 45%W, ডানে উদার খালি
   cream। Checklist-card variant: cream card x 14–72%, y 28–58%, eyebrow + দুটি ✓ line
   36–42px bold (✓ বৃত্ত 30px `#1F9C68`), ডানে লাল stamp, source line নিচে।
-- **Motion:** row voice-stagger ~2.5s (prescription) / 0.3–0.6s (checklist)। **Hold:** 2.5–14s।
+- **Motion:** row voice-stagger ~2.5s (prescription) / 0.3–0.6s (checklist)। **Hold:** 2–14s।
 
 ### S21 — Timeline then/now + big-date browser pill
 - **কখন:** deadline এগিয়ে আসা, আগে-এখন তুলনা। Video2 T + Video1 T5/T8 timeline।
@@ -474,7 +475,8 @@ timing voice cue অনুযায়ী বসাতে হবে, element ম
 ## 9. Pre-Render Assert Checklist (Style 2, fail = render নয়)
 
 1. Beat plan-এ প্রতিটি beat-এ template code (S01–S23); একই template পরপর নয়।
-2. Readable pacing (v9.8, v9.6 সংখ্যা বাতিল): scene গড় 6–10s, build/change 3–5s ব্যবধানে, median visual hold 3.5–5s, min hold ≥2.5s, max static ≤10s; 7–8 মিনিটে ~60–90 beat।
+2. Original pacing (v9.9, v9.8 readable-pacing merge বাতিল): beat গড় ~3s (153 beat/448s), build/change প্রতি 2–3s, median episode interval ≤3.5s, ≥13 episode/min, ≥110 beat/8min, max static gap ≤5.0s; beat merge/mini build-card demotion নেই।
+2a. Surgical-fix scope (v9.9): শুধু user-এর বলা নির্দিষ্ট সমস্যা ঠিক হয়েছে — style/pacing/layout/scene structure/beat সংখ্যা বদলায়নি (user না বললে)।
 2b. Geometry: প্রতি arc/line/path-এর start/mid/end audit frame-এ stroke path-এর ওপরে, round cap চাপা/clipped নয়, অসম scale নেই।
 2c. Zero-repeat ledger: duplicate hash/নাম নেই (এই ভিডিও + সব আগের ভিডিও); প্রতি frame-এ আলাদা asset, একই ব্যক্তির আলাদা ছবি; ledger-এ নাম+hash+ভিডিও লেখা।
 2d. Transition: লাল রেখা wipe হিসেবে নতুন frame reveal করে; varied type, পরপর একই নয়।

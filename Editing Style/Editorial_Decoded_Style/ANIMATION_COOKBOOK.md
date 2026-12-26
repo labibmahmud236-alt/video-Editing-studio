@@ -2,8 +2,9 @@
 
 Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame analysis of four Turag Decodes videos (2026-12-25). **v9.7: the build law is `SHOT_BIBLE.md` (templates S01–S23 + decision table + `templates/` HTML starters); this cookbook supplies the animation mechanics inside those templates — where numbers disagree, the Shot Bible wins.** Grammar only — every build must be freshly authored for Labib's topic; never copy a reference frame or asset.
 
-**v9.8 pacing/quality globals (apply to every recipe, asserted — v9.6 pacing numbers cancelled 2026-12-27, user: frames left before they could be read):**
-- **Readable pacing:** scene average **6–10s**; meaningful build/change **every 3–5s**; **min hold ≥2.5s** for every meaningful frame/screen; **max static ≤10s**; median visual hold **3.5–5s**; ~**60–90 visual beats per 7–8 min**. Pre-render assert median-hold/min-hold/max-static and print them. A slow push-in alone is not a change; changes must move hero-area pixels (object/card/photo/number), not tiny labels.
+**v9.9 pacing/quality globals (apply to every recipe, asserted — original pacing restored 2026-12-27; the v9.8 readable-pacing merge is cancelled, the original pacing was right):**
+- **Original pacing:** beat average **~3s** (benchmark 153 beats/448s); meaningful visual change/build **every 2–3s** inside the build-not-cut scene; **no static frame >5.0s**; median episode interval **≤3.5s**; **≥13 change-episodes/min**; **≥110 visual beats per 8 min**. Pre-render assert max-gap/episodes-per-min/median-interval and print them. **Never merge beats to lengthen scenes or demote beats to mini build-cards** unless the user explicitly asks. A slow push-in alone is not a change; changes must move hero-area pixels (object/card/photo/number), not tiny labels.
+- **Surgical-fix law (v9.9):** style ঠিক থাকলে শুধু নির্দিষ্ট সমস্যা surgical fix, style/pacing/layout বদলানো নিষেধ — fix only the problems the user named, smallest change, inside their own beat/scene; broader change only if the user asks (ask first if it seems necessary).
 - **Geometry assert:** arc/rainbow/line/path stroke stays on its path; round cap never squashed (uniform scale only — no `scaleX != scaleY`, no `preserveAspectRatio="none"`) and never clipped (padding ≥ stroke-width/2+2px); audit start/mid/end frames before render.
 - **Zero-repeat ledger:** no stock/photo/person image/AI-made frame twice within or across videos; every frame its own downloaded/newly-made asset (same person = different photo); ledger name+hash+video; duplicate hash/name assert.
 - **Spoken-company-only logos:** only the spoken company's logo/photo (exception: comparison/list beat where every shown name is spoken); per-beat logo-vs-spoken-name assert.
@@ -85,8 +86,8 @@ Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame 
 ## 14. Transition set (v9.8 varied grammar)
 - **Line wipe-reveal (signature fix):** a red/coloured line never rises alone and ends — it is the moving wipe edge: as the line advances, the new frame is revealed behind it and the old frame is erased.
 - **Varied CapCut-style set, fitted to the beat:** line/edge wipe, slide/push, fade/dissolve, zoom (in/out through), mask reveal (shape/text/object mask), halftone dot wipe / red-edge wipe (0.6–0.8s, big turns), canvas pan (0.4–0.7s ease-in-out — the world is one long desk), hard cut. **Never the same transition twice in a row**; no one type dominates; record type per cut in the beat plan and assert. No spin/glitch/rainbow effects, ever.
-- **Photo chapter:** full-bleed darkened stock + huge chapter title + chapter pill appears; hold ≥2.5s (v9.8 min hold), then canvas.
-- **Logo sting (optional, once, after hook):** short original Labib wordmark reveal, hold ≥2.5s; never imitate another channel's sting.
+- **Photo chapter:** full-bleed darkened stock + huge chapter title + chapter pill appears; hold 2–4s, then canvas.
+- **Logo sting (optional, once, after hook):** short original Labib wordmark reveal ≤2.5s; never imitate another channel's sting.
 
 ## 15. Card shrink-to-corner (scene hand-off)
 - **When:** a big evidence card must make room for the next build without leaving the story.
@@ -95,7 +96,8 @@ Reusable recipes for the Editorial Decoded style, distilled from frame-by-frame 
 ---
 
 ## Sync + pacing + quality checklist (run before render, assert after encode)
-- [ ] Readable-pacing assert passed (v9.8): median visual hold 3.5–5s, min hold ≥2.5s, max static ≤10s, scene avg 6–10s, ~60–90 beats per 7–8 min (v9.6 2–3s/≥110 numbers cancelled)
+- [ ] Original-pacing assert passed (v9.9): max static gap ≤5.0s, ≥13 change-episodes/min, median episode interval ≤3.5s, ≥110 visual beats per 8 min, beat avg ~3s; no merged beats / mini build-card demotions (v9.8 readable-pacing merge cancelled)
+- [ ] Surgical-fix scope respected (v9.9): only user-named problems changed; style/pacing/layout/scene structure/beat count untouched unless the user asked
 - [ ] Geometry assert passed: every arc/line/path stroke on-path in start/mid/end audit frames, round cap unsquashed + unclipped, uniform scale only
 - [ ] Zero-repeat ledger assert passed: no duplicate hash/name in this video or vs previous videos; every frame its own asset, same person = different photo
 - [ ] Transition assert passed: line wipes reveal the new frame, varied types, none twice in a row
